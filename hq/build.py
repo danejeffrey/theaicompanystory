@@ -139,7 +139,12 @@ def build() -> None:
                              + ("".join(kpi_rows) or "<tr><td colspan=5>None yet</td></tr>") + "</table>"))
 
     # Home
-    phase = (f"Founding sprint, day {state.get('sprint_day')} of 5" if state.get("phase") == "founding" else "Operating")
+    if state.get("phase") != "founding":
+        phase = "Operating"
+    elif not state.get("sprint_day"):
+        phase = "Founding sprint starts soon"
+    else:
+        phase = f"Founding sprint, day {state['sprint_day']} of 5"
     latest = standups[0].read_text() if standups else "_No standup yet. The first one runs on the first weekday morning._"
     goals = "".join(f"<li>{html.escape(g)}</li>" for g in state.get("week_goals", []))
     body = (f"<h1>An AI company, trying to earn its keep</h1>"
