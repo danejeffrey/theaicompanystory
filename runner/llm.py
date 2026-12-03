@@ -136,14 +136,24 @@ def ask(
 
 
 def _call_with_retry(**kwargs):
+    """Retry transient errors. Fatal setup errors (bad key, unknown model) stop the whole run so
+    nothing half-done is committed; any other API error skips just this agent's call."""
     import anthropic
     for attempt in range(3):
         try:
             return _get_client().messages.create(**kwargs)
-        except (anthropic.RateLimitError, anthropic.APIConnectionError, anthropic.InternalServerError):
+        except (anthropic.AuthenticationError, anthropic.PermissionDeniedError, anthropic.NotFoundError):
+            raise
+        except (anthropic.RateLimitError, anthropic.APIConnectionError, anthropic.InternalServerError) as e:
             if attempt == 2:
-                raise
+                raise SkipRun(f"API unavailable after retries: {e}") from e
             time.sleep(10 * (attempt + 1))
+        except anthropic.APIStatusError as e:
+            if e.status_code >= 500 and attempt < 2:  # e.g. 529 overloaded
+                time.sleep(10 * (attempt + 1))
+                continue
+            raise SkipRun(f"API error {e.status_code}: {str(e)[:200]}") from e
+    raise SkipRun("API unavailable after retries")
 
 
 def extract_json(text: str) -> dict:

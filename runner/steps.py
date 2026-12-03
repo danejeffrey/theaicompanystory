@@ -262,7 +262,7 @@ Do the work now and return the full content of any files you produce. You may us
                            "content": f"# {role} — dry-run output\n\nTask: {task}\n"}],
                 "board_requests": [], "decisions": [], "kpis": []}
         try:
-            reply = ask(role, "work", prompt, max_tokens=4000, search=True, mock=mock)
+            reply = ask(role, "work", prompt, max_tokens=6000, search=True, mock=mock)
         except SkipRun as e:
             _skip(day, role, "work", e)
             continue
@@ -377,6 +377,9 @@ def run_wrap() -> None:
     state = record.load_state()
     monday = (now - dt.timedelta(days=now.weekday())).strftime("%Y-%m-%d")
     standups = sorted(p for p in (config.COMPANY / "standups").glob("*.md") if p.stem >= monday)
+    if not standups:
+        print(f"no standups in week {week}; skipping the wrap (company not started yet)")
+        return
     week_text = "\n\n".join(p.read_text()[:3000] for p in standups) or "(no standups this week)"
 
     r = config.roster()
