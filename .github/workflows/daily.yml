@@ -44,6 +44,7 @@ jobs:
           COMPANY_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: python -m runner daily ${{ inputs.force && '--force' || '' }}
       - name: Commit the record
+        if: ${{ !inputs.dry_run }}   # dry runs never touch the real record
         run: |
           git config user.name "the-company[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
