@@ -1,0 +1,89 @@
+name: Publish HQ
+
+# Builds the HQ site + Instagram cards and deploys to GitHub Pages.
+# Called by the daily/Friday workflows (which may also post to Instagram),
+# and runs on human pushes to main (never posts).
+on:
+  workflow_call:
+    inputs:
+      post_instagram:
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["company/**", "agents/**", "hq/**", "cards/**", "charter.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # pick up the record the previous job just committed
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install pyyaml markdown playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python hq/build.py
+      - run: python cards/render.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cards
+          path: site/cards
+          if-no-files-found: ignore
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  instagram:
+    needs: deploy
+    # Set repo variable INSTAGRAM_ENABLED=true once the Meta accounts exist.
+    if: inputs.post_instagram && vars.INSTAGRAM_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: cards
+          path: site/cards
+      - name: Post to Instagram
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          HQ_BASE_URL: ${{ vars.HQ_BASE_URL }}
+          GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
+        run: python cards/post_instagram.py
+      - name: Record what was posted
+        run: |
+          git config user.name "the-company[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add company/social/posted.txt 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Posted to Instagram"
+          git pull --rebase origin main
+          git push origin HEAD:main

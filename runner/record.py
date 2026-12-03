@@ -1,0 +1,129 @@
+"""Reading and writing the company record (the repo is the company's memory)."""
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+from . import config
+
+STATE = config.COMPANY / "state.json"
+
+# Paths agents may write to. Everything else (runner/, .github/, charter.md,
+# ledger.csv, other agents' folders) is off-limits to agent output.
+WRITABLE_PREFIXES = ("company/work/", "company/decisions/", "company/plan/", "products/")
+WRITABLE_FILES = ("company/backlog.md", "company/kpis.md")
+FORBIDDEN = ("company/ledger.csv", "company/state.json")
+
+
+def load_state() -> dict:
+    return json.loads(STATE.read_text())
+
+
+def save_state(state: dict) -> None:
+    STATE.write_text(json.dumps(state, indent=2) + "\n")
+
+
+def read(rel: str, limit: int | None = None) -> str:
+    p = config.ROOT / rel
+    if not p.exists():
+        return ""
+    text = p.read_text()
+    return text if limit is None or len(text) <= limit else text[:limit] + "\n…(truncated)"
+
+
+def write(rel: str, text: str) -> Path:
+    p = config.ROOT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text)
+    return p
+
+
+def append(rel: str, text: str) -> None:
+    p = config.ROOT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a") as f:
+        f.write(text)
+
+
+def may_write(role: str, rel: str) -> bool:
+    rel = rel.lstrip("/")
+    if ".." in Path(rel).parts or rel in FORBIDDEN:
+        return False
+    if rel == f"agents/{role}/role.md":  # an agent may edit its own role file (character section)
+        return True
+    return rel.startswith(WRITABLE_PREFIXES) or rel in WRITABLE_FILES
+
+
+def latest_standup(before: str | None = None) -> tuple[str, str]:
+    files = sorted((config.COMPANY / "standups").glob("*.md"))
+    if before:
+        files = [f for f in files if f.stem < before]
+    if not files:
+        return "", ""
+    return files[-1].stem, files[-1].read_text()
+
+
+def sprint_day_plan(day: int) -> str:
+    """The '## Day N' section of the founding sprint plan."""
+    text = read("company/plan/founding-sprint.md")
+    marker = f"## Day {day}"
+    if marker not in text:
+        return ""
+    section = text.split(marker, 1)[1]
+    return (marker + section.split("\n## ", 1)[0]).strip()
+
+
+def work_digest(max_chars_each: int = 1500, max_total: int = 14000) -> str:
+    """Everyone's current work products, truncated — so agents can build on each other."""
+    out, total = [], 0
+    for p in sorted((config.COMPANY / "work").glob("*/*.md")):
+        if p.name == "log.md":
+            continue
+        rel = p.relative_to(config.ROOT).as_posix()
+        body = p.read_text()
+        body = body if len(body) <= max_chars_each else body[:max_chars_each] + "\n…(truncated)"
+        chunk = f"### {rel}\n{body}\n"
+        if total + len(chunk) > max_total:
+            out.append("…(more work files not shown)")
+            break
+        out.append(chunk)
+        total += len(chunk)
+    return "\n".join(out) or "(no work files yet)"
+
+
+def recent_decisions(n: int = 5) -> str:
+    files = sorted((config.COMPANY / "decisions").glob("*.md"))[-n:]
+    return "\n\n".join(f.read_text().strip() for f in files) or "(none)"
+
+
+def next_decision_number() -> int:
+    nums = [int(f.name[:4]) for f in (config.COMPANY / "decisions").glob("[0-9][0-9][0-9][0-9]-*.md")]
+    return max(nums, default=0) + 1
+
+
+def slug(text: str, n: int = 50) -> str:
+    import re
+    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    return s[:n].rstrip("-") or "untitled"
+
+
+def write_decision(d: dict, by: str) -> str:
+    num = next_decision_number()
+    title = d.get("title", "Untitled decision")
+    rel = f"company/decisions/{num:04d}-{slug(title)}.md"
+    write(rel, (
+        f"# {num:04d} — {title}\n\n"
+        f"- **Date:** {config.today()}\n"
+        f"- **Decided by:** {by}\n"
+        f"- **Decision:** {d.get('decision', '')}\n"
+        f"- **Rationale:** {d.get('rationale', '')}\n"
+        f"- **Dissent:** {d.get('dissent') or 'None recorded'}\n"
+    ))
+    return rel
+
+
+def append_kpi(kpi: str, owner: str, value, target="", unit="", note="") -> None:
+    p = config.COMPANY / "kpis.csv"
+    with p.open("a", newline="") as f:
+        csv.writer(f).writerow([config.today(), kpi, owner, value, target, unit, note])

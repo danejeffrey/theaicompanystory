@@ -1,0 +1,43 @@
+name: Builder agent
+
+# The CTO "hires" a builder by labelling a GitHub issue `build`.
+# The builder works the ticket with Claude Code and opens a pull request for the CTO to review.
+# Disabled until repo variable BUILDERS_ENABLED=true.
+# Check the action's current inputs at https://github.com/anthropics/claude-code-action before enabling.
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+
+concurrency:
+  group: builder-${{ github.event.issue.number }}
+
+jobs:
+  build:
+    if: github.event.label.name == 'build' && vars.BUILDERS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            You are a builder agent hired by the CTO of an AI-run company (read charter.md).
+            Work ticket #${{ github.event.issue.number }}: ${{ github.event.issue.title }}
+            ${{ github.event.issue.body }}
+            Rules: stay strictly inside the ticket's scope; write code under products/;
+            never touch runner/, .github/, charter.md or company/ledger.csv; never commit secrets.
+            Open a pull request that closes the issue, with a short summary of what you built.
+          claude_args: "--model claude-sonnet-5-5 --max-turns 20"
+      - name: Note the run in the record
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --body "Builder run finished (${{ job.status }}). Cost is visible in the Claude Console; the CFO logs it in the ledger."

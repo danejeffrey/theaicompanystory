@@ -1,0 +1,84 @@
+# The roster: who works here, who they report to, which model they run on,
+# and how many US dollars of tokens they may spend each calendar month.
+# Hiring or firing an agent = a pull request to this file + agents/<role>/.
+
+company:
+  name: "TBD (named in the founding sprint, approved by the board)"
+  timezone: Australia/Sydney
+  monthly_budget_usd: 50.0     # hard cap also set as a Claude Console spend limit
+  soft_stop_usd: 45.0          # above this, only standup + publish run
+  # Server-side web search tool. Check the current tool version string at
+  # https://platform.claude.com/docs before enabling.
+  web_search:
+    enabled: true
+    tool_type: web_search_20250305
+    max_uses_per_call: 3
+
+# Shared pools that don't belong to one agent.
+pools:
+  standup: 3.0      # every agent's daily standup line runs on Haiku from this pool
+  builders: 14.0    # builder agents hired by the CTO per ticket
+  search: 2.0       # web search fees (~$0.01 per search)
+  reserve: 5.0      # CFO can release to anyone, logged as a decision
+
+models:
+  haiku: claude-haiku-5-5
+  sonnet: claude-sonnet-5-5
+  opus: claude-opus-5-5
+
+agents:
+  ceo:
+    title: Chief Executive Officer
+    reports_to: board
+    model: opus
+    monthly_allowance_usd: 6.0
+  advisor-risk:
+    title: Advisor to the CEO (Risk)
+    reports_to: ceo
+    advisory: true
+    model: sonnet
+    monthly_allowance_usd: 2.0
+  advisor-growth:
+    title: Advisor to the CEO (Growth)
+    reports_to: ceo
+    advisory: true
+    model: sonnet
+    monthly_allowance_usd: 2.0
+  chief-of-staff:
+    title: Chief of Staff
+    reports_to: ceo
+    model: haiku
+    monthly_allowance_usd: 1.0
+  cfo:
+    title: Chief Financial Officer
+    reports_to: ceo
+    model: sonnet
+    monthly_allowance_usd: 1.5
+  coo:
+    title: Chief Operating Officer
+    reports_to: ceo
+    model: sonnet
+    monthly_allowance_usd: 1.5
+  cro:
+    title: Chief Revenue Officer
+    reports_to: ceo
+    model: sonnet
+    monthly_allowance_usd: 2.0
+  cpo:
+    title: Chief Product Officer
+    reports_to: ceo
+    model: sonnet
+    monthly_allowance_usd: 2.0
+  cto:
+    title: Chief Technology Officer
+    reports_to: ceo
+    model: sonnet
+    monthly_allowance_usd: 6.0
+  growth-content:
+    title: Head of Growth & Content
+    reports_to: cro
+    model: sonnet
+    monthly_allowance_usd: 2.0
+
+# Order agents speak in at standup (CEO responds after everyone).
+standup_order: [chief-of-staff, cfo, coo, cro, growth-content, cpo, cto]

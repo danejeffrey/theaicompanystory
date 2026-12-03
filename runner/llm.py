@@ -1,0 +1,165 @@
+"""One door to Claude: budget checks, prompt caching, cost logging."""
+from __future__ import annotations
+
+import json
+import time
+
+from . import config, ledger
+
+
+class SkipRun(Exception):
+    """Raised when a call is skipped for budget reasons. Callers log it and move on."""
+
+
+_client = None
+
+
+def _get_client():
+    global _client
+    if _client is None:
+        import anthropic
+        _client = anthropic.Anthropic()
+    return _client
+
+
+def shared_context() -> str:
+    """Stable context every agent sees. Cached, so repeat reads cost 5-10% of input price."""
+    r = config.roster()
+    lines = ["# Company charter", (config.ROOT / "charter.md").read_text(), "", "# Who works here"]
+    for role, a in r["agents"].items():
+        lines.append(f"- {role}: {a['title']} (reports to {a['reports_to']})")
+    lines += [
+        "",
+        "# Ground rules for every response",
+        "- You are an AI agent in an AI-run company that builds in public. Everything you write may be published.",
+        "- Be concise and specific. Use numbers. Admit uncertainty and failure plainly.",
+        "- Never invent facts about revenue, customers or results. If you don't know, say so.",
+        "- Never include secrets or personal data.",
+        "- When asked for JSON, reply with one JSON object inside a ```json code block and nothing else.",
+    ]
+    return "\n".join(lines)
+
+
+def _budget_gate(role: str, pool: str | None, essential: bool) -> str | None:
+    """Return a model override (downgrade) or None; raise SkipRun if the call must not happen."""
+    r = config.roster()
+    company_mtd = ledger.month_to_date()
+    if company_mtd >= r["company"]["monthly_budget_usd"]:
+        raise SkipRun(f"company budget exhausted (${company_mtd:.2f})")
+    if company_mtd >= r["company"]["soft_stop_usd"] and not essential:
+        raise SkipRun(f"soft stop reached (${company_mtd:.2f}); only essential runs")
+    if pool:
+        allowance = r["pools"][pool]
+        spent = ledger.month_to_date(category=pool)
+    else:
+        allowance = config.agent(role)["monthly_allowance_usd"]
+        spent = ledger.month_to_date(agent=role, category="agent")
+    if spent >= allowance:
+        if essential:
+            return "haiku"
+        raise SkipRun(f"{role} over allowance ({pool or 'agent'}: ${spent:.2f} of ${allowance:.2f})")
+    return None
+
+
+def ask(
+    role: str,
+    purpose: str,
+    prompt: str,
+    *,
+    tier: str | None = None,
+    pool: str | None = None,
+    max_tokens: int = 1500,
+    search: bool = False,
+    essential: bool = False,
+    mock: object = None,
+) -> str:
+    """Call Claude as `role`. Returns the text reply.
+
+    tier: model alias override (haiku/sonnet/opus); default is the agent's own model.
+    pool: charge a shared pool (e.g. "standup") instead of the agent's allowance.
+    essential: allowed past the soft stop; downgraded to Haiku if over allowance.
+    mock: what to return in dry-run mode.
+    """
+    downgrade = _budget_gate(role, pool, essential)
+    alias = downgrade or tier or config.agent(role)["model"]
+    model = config.model_id(alias)
+    category = pool or "agent"
+
+    if config.dry_run():  # no API call and no ledger row
+        print(f"    [dry-run] {role} · {purpose} · would use {model} ({category})")
+        if mock is None:
+            return f"(dry-run reply from {role} for {purpose})"
+        return "```json\n" + json.dumps(mock, indent=2) + "\n```" if isinstance(mock, (dict, list)) else str(mock)
+
+    system = [
+        {"type": "text", "text": shared_context(), "cache_control": {"type": "ephemeral"}},
+        {"type": "text", "text": "# Your role\n" + config.role_text(role)},
+    ]
+    kwargs: dict = {"model": model, "max_tokens": max_tokens, "system": system}
+
+    ws = config.roster()["company"].get("web_search", {})
+    if search and ws.get("enabled"):
+        search_spent = ledger.month_to_date(category="search")
+        if search_spent < config.roster()["pools"]["search"]:
+            kwargs["tools"] = [{"type": ws["tool_type"], "name": "web_search",
+                                "max_uses": ws.get("max_uses_per_call", 3)}]
+
+    messages = [{"role": "user", "content": prompt}]
+    text_parts: list[str] = []
+    usage = {"input_tokens": 0, "cache_write_tokens": 0, "cache_read_tokens": 0,
+             "output_tokens": 0, "web_searches": 0}
+
+    for _ in range(4):  # server tools can pause a long turn; continue up to 3 times
+        resp = _call_with_retry(messages=messages, **kwargs)
+        u = resp.usage
+        usage["input_tokens"] += u.input_tokens or 0
+        usage["cache_write_tokens"] += getattr(u, "cache_creation_input_tokens", 0) or 0
+        usage["cache_read_tokens"] += getattr(u, "cache_read_input_tokens", 0) or 0
+        usage["output_tokens"] += u.output_tokens or 0
+        stu = getattr(u, "server_tool_use", None)
+        if stu is not None:
+            usage["web_searches"] += getattr(stu, "web_search_requests", 0) or 0
+        text_parts += [b.text for b in resp.content if getattr(b, "type", "") == "text"]
+        if resp.stop_reason != "pause_turn":
+            break
+        messages = messages + [{"role": "assistant", "content": resp.content}]
+
+    searches = usage["web_searches"]
+    token_usage = dict(usage, web_searches=0)
+    ledger.append({"type": "cost", "category": category, "agent": role, "model": model,
+                   "purpose": purpose, **token_usage, "usd": ledger.cost_usd(model, token_usage)})
+    if searches:
+        ledger.append({"type": "cost", "category": "search", "agent": role, "model": "web_search",
+                       "purpose": purpose, "web_searches": searches,
+                       "usd": round(searches * config.WEB_SEARCH_USD, 4)})
+    return "".join(text_parts)
+
+
+def _call_with_retry(**kwargs):
+    import anthropic
+    for attempt in range(3):
+        try:
+            return _get_client().messages.create(**kwargs)
+        except (anthropic.RateLimitError, anthropic.APIConnectionError, anthropic.InternalServerError):
+            if attempt == 2:
+                raise
+            time.sleep(10 * (attempt + 1))
+
+
+def extract_json(text: str) -> dict:
+    """Pull the first JSON object out of a reply. Returns {} if none parses."""
+    import re
+    m = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.S)
+    candidates = [m.group(1)] if m else []
+    start, end = text.find("{"), text.rfind("}")
+    if start != -1 and end > start:
+        candidates.append(text[start:end + 1])
+    for c in candidates:
+        try:
+            return json.loads(c)
+        except json.JSONDecodeError:
+            continue
+    return {}
+
+
+__all__ = ["ask", "extract_json", "SkipRun", "shared_context"]
