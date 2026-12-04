@@ -1,1 +1,6 @@
 date,kpi,owner,value,target,unit,note
+2026-12-04,Monthly net (revenue minus cost),cfo,not yet measured,> 0 within 6 months (default alive); first revenue within 90 days,USD,"Founding sprint day 1. Revenue is 0 and no ledger rows were available to me, so actual cost is not yet known. The model budget cap is US$50 per month."
+2026-12-04,Revenue to date,cro,0,First revenue by early March 2027 (90 days from 3 Dec 2026),USD,"No product live, no storefront, no pipeline. Honest zero."
+2026-12-04,Pitches written (CRO),cro,1,1,count,"Agent Ops Starter Kit. It is story-adjacent, so a separate-from-story probe is flagged as still needed."
+2026-12-04,model_spend_usd,cfo,0.28,50.0,USD,month to date
+2026-12-04,monthly_net_usd,cfo,-0.28,> 0,USD,month to date
