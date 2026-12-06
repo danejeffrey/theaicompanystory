@@ -1,8 +1,12 @@
 {
   "phase": "founding",
-  "sprint_day": 1,
-  "priorities": [],
+  "sprint_day": 2,
+  "priorities": [
+    "CFO, CRO and CTO score the 3 shortlisted options in their Day 2 files, with arithmetic and assumptions marked.",
+    "CPO merges the six kit pitches into one spec, so the shortlist compares 3 genuinely different bets rather than six versions of one.",
+    "Advisors rule on whether a kit made from our own files meets the board's 'product separate from the story' condition, before the cut is confirmed on Day 3."
+  ],
   "week_goals": [],
-  "last_standup": "2026-12-04",
+  "last_standup": "2026-12-07",
   "last_wrap": "2026-W49"
 }

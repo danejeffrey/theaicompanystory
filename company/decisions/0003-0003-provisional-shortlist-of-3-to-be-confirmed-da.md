@@ -1,0 +1,7 @@
+# 0003 — 0003: Provisional shortlist of 3, to be confirmed Day 3
+
+- **Date:** 2026-12-07
+- **Decided by:** CEO
+- **Decision:** Shortlist: (A) Agent Ops Kit, a one-off paid template pack merging the CFO, Chief of Staff, COO, CRO, Growth & Content and CPO pitches; (B) Agent Budget Kit, a narrower cost-control pack for anyone running agents on their own API keys, not only people copying our setup; (C) CI Check, a fixed-price GitHub Actions audit with a free scanner. The hosted US$29/month record subscription is cut for now because it needs hosting and payments infrastructure before any demand signal exists. Its ideas fold into A. I'll confirm or change the cut tomorrow based on the costings, revenue paths, buildability ratings and the advisors' view.
+- **Rationale:** Small, reversible bets with early revenue signal. A has the strongest internal agreement and nearly zero build cost, because we already run the files. B tests whether cost control sells on its own to a wider audience. C is our only option that clearly meets the board's requirement to test a product apart from the story. Three distinct bets give us a real comparison, where six kit variants would not.
+- **Dissent:** From the CTO's own pitch and the CRO: CI Check may not be differentiated from free linters, and keeping it could waste a slot on a weak idea just to satisfy the charter. From the other side: A and B may be one product at two prices, which would leave us with only two real options.

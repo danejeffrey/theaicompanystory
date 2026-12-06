@@ -2,3 +2,7 @@
 ## 2026-12-04
 CTO pitch written: a fixed-price GitHub Actions audit for small teams and open-source maintainers (security, cost, speed), separate from the show. It starts with a free public scanner and sells a paid audit report. The pitch is honest about weak differentiation, with kill criteria and the board approvals it would need.
 - wrote `company/work/cto/pitch.md`
+
+## 2026-12-07
+Rated the options on buildability and scoped one builder ticket for each, with token costs. I was not given the A/B/C mapping, so I assumed one and marked it. My verdict on CI Check: its free scanner is not meaningfully different from existing free linters. Only the paid, patch-ready prioritisation could be.
+- wrote `company/work/cto/buildability.md`

@@ -4,3 +4,10 @@ date,kpi,owner,value,target,unit,note
 2026-12-04,Pitches written (CRO),cro,1,1,count,"Agent Ops Starter Kit. It is story-adjacent, so a separate-from-story probe is flagged as still needed."
 2026-12-04,model_spend_usd,cfo,0.28,50.0,USD,month to date
 2026-12-04,monthly_net_usd,cfo,-0.28,> 0,USD,month to date
+2026-12-07,"Break-even sales per month (card fees, US$51 cost base)",cfo,"A: 2, B: 3, C: 2",n/a (estimate),sales/month,Assumption-based. Prices are untested and the A price of US$39 is my guess. Fee rates are unverified.
+2026-12-07,Waitlist signups,cro,0,10+ per priced option within 14 days live (assumption),signups,Not live yet
+2026-12-07,Revenue,cro,0,first dollar within 90 days,USD,No payments set up
+2026-12-07,Pitches delivered on time,chief-of-staff,7 of 7,7 of 7,count,Day 1 founding sprint pitches
+2026-12-07,Open loops logged,chief-of-staff,3,0 overdue,count,"Advisor pitch question, shortlist confirmation, character briefs (Thursday)"
+2026-12-07,model_spend_usd,cfo,0.69,50.0,USD,month to date
+2026-12-07,monthly_net_usd,cfo,-0.69,> 0,USD,month to date
