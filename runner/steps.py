@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 
-from . import board, config, ledger, record
+from . import board, config, ledger, llm, record
 from .llm import SkipRun, ask, extract_json
 
 EXECS = ["chief-of-staff", "cfo", "coo", "cro", "growth-content", "cpo", "cto"]
@@ -47,7 +47,8 @@ def _skip(day: Day, role: str, step: str, err: Exception) -> None:
 
 def prep(day: Day) -> None:
     print("prep: chief of staff writes the agenda")
-    if day.founding:
+    # A re-run of the same date (--force) keeps the same sprint day.
+    if day.founding and day.state.get("last_standup") != day.date:
         day.state["sprint_day"] = day.state.get("sprint_day", 0) + 1
         if day.state["sprint_day"] > 5:
             day.state["phase"] = "operating"
@@ -262,7 +263,7 @@ Do the work now and return the full content of any files you produce. You may us
                            "content": f"# {role} — dry-run output\n\nTask: {task}\n"}],
                 "board_requests": [], "decisions": [], "kpis": []}
         try:
-            reply = ask(role, "work", prompt, max_tokens=6000, search=True, mock=mock)
+            reply = ask(role, "work", prompt, max_tokens=12000, search=True, mock=mock)
         except SkipRun as e:
             _skip(day, role, "work", e)
             continue
@@ -327,6 +328,8 @@ def publish(day: Day) -> None:
         md += ["## Sent to the board", ""] + [f"- {b}" for b in day.board_requests] + [""]
     if day.skipped:
         md += ["## Skipped (budget or errors)", ""] + [f"- {s}" for s in day.skipped] + [""]
+    if llm.WARNINGS:
+        md += ["## Warnings", ""] + [f"- {w}" for w in llm.WARNINGS] + [""]
     standup_md = "\n".join(md)
     record.write(f"company/standups/{day.date}.md", standup_md)
 

@@ -25,6 +25,17 @@ PRICING = {
 HAIKU_LONG_PROMPT = {"in": 0.50, "out": 2.50, "cache_read": 0.05}
 HAIKU_LONG_THRESHOLD = 100_000
 CACHE_WRITE_MULT = 1.25  # 5-minute cache TTL
+
+# Per-model call settings. Thinking tokens count against max_tokens, so every model gets a
+# floor high enough to think AND answer. Source: platform.claude.com/docs effort + extended thinking.
+# - Opus 5.5 always thinks (thinking can't be disabled): big floor, medium effort.
+# - Haiku 5.5 does routine work: thinking off (allowed at effort high or below), low effort.
+# - Sonnet 5.5 does real work: medium effort (its default is high), generous floor.
+MODEL_SETTINGS = {
+    "claude-opus-5-5": {"effort": "medium", "min_tokens": 8000},
+    "claude-sonnet-5-5": {"effort": "medium", "min_tokens": 4000},
+    "claude-haiku-5-5": {"effort": "low", "thinking": {"type": "disabled"}, "min_tokens": 1500},
+}
 WEB_SEARCH_USD = 0.01
 
 

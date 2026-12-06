@@ -12,6 +12,7 @@ class SkipRun(Exception):
 
 
 _client = None
+WARNINGS: list[str] = []  # truncated replies this run; published in the standup
 
 
 def _get_client():
@@ -95,7 +96,14 @@ def ask(
         {"type": "text", "text": shared_context(), "cache_control": {"type": "ephemeral"}},
         {"type": "text", "text": "# Your role\n" + config.role_text(role)},
     ]
+    # Thinking tokens count against max_tokens. Opus 5.5 always thinks; Haiku can switch it off.
+    settings = config.MODEL_SETTINGS.get(model, {})
+    max_tokens = max(max_tokens, settings.get("min_tokens", 0))
     kwargs: dict = {"model": model, "max_tokens": max_tokens, "system": system}
+    if settings.get("effort"):
+        kwargs["output_config"] = {"effort": settings["effort"]}
+    if settings.get("thinking"):
+        kwargs["thinking"] = settings["thinking"]
 
     ws = config.roster()["company"].get("web_search", {})
     if search and ws.get("enabled"):
@@ -126,13 +134,22 @@ def ask(
 
     searches = usage["web_searches"]
     token_usage = dict(usage, web_searches=0)
+    truncated = resp.stop_reason == "max_tokens"
+    text = "".join(text_parts)
+    note = "hit max_tokens" if truncated else ""
     ledger.append({"type": "cost", "category": category, "agent": role, "model": model,
-                   "purpose": purpose, **token_usage, "usd": ledger.cost_usd(model, token_usage)})
+                   "purpose": purpose, **token_usage, "usd": ledger.cost_usd(model, token_usage),
+                   "note": note})
     if searches:
         ledger.append({"type": "cost", "category": "search", "agent": role, "model": "web_search",
                        "purpose": purpose, "web_searches": searches,
                        "usd": round(searches * config.WEB_SEARCH_USD, 4)})
-    return "".join(text_parts)
+    if not text.strip():
+        raise SkipRun(f"no answer: used all {max_tokens} output tokens before replying"
+                      if truncated else "model returned no text")
+    if truncated:
+        WARNINGS.append(f"{role} / {purpose}: reply cut off at {max_tokens} tokens")
+    return text
 
 
 def _call_with_retry(**kwargs):
