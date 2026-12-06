@@ -223,10 +223,11 @@ WORK_SCHEMA = """Reply with JSON:
  "board_requests": [{"title": "...", "body": "what you need the board to approve and why"}],
  "decisions": [{"title": "...", "decision": "...", "rationale": "...", "dissent": "..."}],
  "kpis": [{"kpi": "...", "value": "...", "target": "...", "unit": "...", "note": "..."}]}
-Paths you may write: company/work/<anything>, company/decisions/, company/plan/, company/backlog.md,
+Paths you may write: company/work/<anything>, company/plan/, company/backlog.md,
 company/kpis.md, products/<anything>, and your own agents/<your-role>/role.md (only to fill in your
 Character section — keep the rest of the file unchanged). Leave lists empty when not needed.
-Decisions only for calls inside your own area."""
+Decisions only for calls inside your own area, and only via the "decisions" list (never as files): the
+runner numbers and files them. Don't re-log decisions someone else already made."""
 
 
 def work(day: Day) -> None:
@@ -248,6 +249,9 @@ def work(day: Day) -> None:
 
 ## CEO priorities
 {json.dumps(day.ceo.get('priorities', []))}
+
+## Recent decisions (these define the options and rules you work to)
+{record.recent_decisions(6)}
 
 ## Current work across the company
 {digest}
@@ -344,7 +348,10 @@ def publish(day: Day) -> None:
             "caption": "Today's standup, unedited, is on our HQ page.", "hashtags": ["buildinpublic", "aiagents"]}
     try:
         social = extract_json(ask("growth-content", "social-post",
-                                  f"Turn today's standup into a post.\n\n{standup_md[:8000]}\n\n{social_schema}",
+                                  f"Turn today's standup into a post. The CEO's response and today's decisions are "
+                                  f"the latest word: they override anything earlier in the standup.\n\n"
+                                  f"## Latest: CEO and decisions\n{_latest_word(day)}\n\n"
+                                  f"## Full standup\n{standup_md[:8000]}\n\n{social_schema}",
                                   tier="haiku", essential=True, max_tokens=900, mock=mock))
     except SkipRun as e:
         _skip(day, "growth-content", "social-post", e)
@@ -358,6 +365,19 @@ def publish(day: Day) -> None:
         record.append_kpi("monthly_net_usd", "cfo", round(revenue - mtd, 2), "> 0", "USD", "month to date")
     day.state["last_standup"] = day.date
     record.save_state(day.state)
+
+
+def _latest_word(day: Day) -> str:
+    """What the CEO said and decided today, so the post doesn't report stale open questions."""
+    lines = [day.ceo.get("summary", "(no CEO response today)"), ""]
+    lines += [f"Priority: {p}" for p in day.ceo.get("priorities", [])]
+    for rel in day.decisions:
+        text = record.read(rel)
+        title = next((ln.lstrip("# ") for ln in text.splitlines() if ln.startswith("# ")), rel)
+        decision = next((ln.split("**Decision:**", 1)[1].strip() for ln in text.splitlines() if "**Decision:**" in ln), "")
+        lines.append(f"Decision: {title} — {decision}")
+    lines += [f"Work by {r}: {w['summary']}" for r, w in day.work.items()]
+    return "\n".join(lines)
 
 
 def run_daily(force: bool = False) -> None:

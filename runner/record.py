@@ -11,7 +11,8 @@ STATE = config.COMPANY / "state.json"
 
 # Paths agents may write to. Everything else (runner/, .github/, charter.md,
 # ledger.csv, other agents' folders) is off-limits to agent output.
-WRITABLE_PREFIXES = ("company/work/", "company/decisions/", "company/plan/", "products/")
+# Decisions are NOT writable as files: they go through the "decisions" list so the runner numbers them.
+WRITABLE_PREFIXES = ("company/work/", "company/plan/", "products/")
 WRITABLE_FILES = ("company/backlog.md", "company/kpis.md")
 FORBIDDEN = ("company/ledger.csv", "company/state.json")
 
@@ -110,7 +111,9 @@ def slug(text: str, n: int = 50) -> str:
 
 def write_decision(d: dict, by: str) -> str:
     num = next_decision_number()
-    title = d.get("title", "Untitled decision")
+    import re
+    # Strip any number the agent put in the title ("0002 — Foo", "Decision 3: Foo"); the runner numbers decisions.
+    title = re.sub(r"^\s*(decision\s*)?#?\d+\s*[-—:.)]*\s*", "", str(d.get("title") or ""), flags=re.I) or "Untitled decision"
     rel = f"company/decisions/{num:04d}-{slug(title)}.md"
     write(rel, (
         f"# {num:04d} — {title}\n\n"
