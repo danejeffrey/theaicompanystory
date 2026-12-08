@@ -1,9 +1,12 @@
 name: Friday weekly wrap
 
-# Fridays 17:07 Sydney during daylight saving (06:07 UTC Fri).
+# Fridays, Sydney daylight-saving times. Backups as in daily.yml; a wrap that
+# already exists for the week is skipped.
 on:
   schedule:
-    - cron: "7 6 * * 5"
+    - cron: "7 6 * * 5"    # 17:07 Sydney
+    - cron: "37 7 * * 5"   # 18:37 Sydney (backup)
+    - cron: "7 9 * * 5"    # 20:07 Sydney (backup)
   workflow_dispatch:
     inputs:
       dry_run:

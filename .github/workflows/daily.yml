@@ -1,10 +1,13 @@
 name: Daily standup
 
-# Weekdays 07:07 Sydney during daylight saving (20:07 UTC Sun–Thu).
-# During standard time (Apr–Oct) this lands at 06:07 Sydney — fine, or shift to 21:07 UTC.
+# Weekdays, Sydney daylight-saving times (subtract an hour Apr–Oct).
+# GitHub's schedule is best-effort (runs can be hours late or dropped), so there are
+# three tries: whichever fires first runs the standup; later ones see it exists and skip.
 on:
   schedule:
-    - cron: "7 20 * * 0-4"
+    - cron: "7 20 * * 0-4"    # 07:07 Sydney
+    - cron: "37 21 * * 0-4"   # 08:37 Sydney (backup)
+    - cron: "7 23 * * 0-4"    # 10:07 Sydney (backup)
   workflow_dispatch:
     inputs:
       force:

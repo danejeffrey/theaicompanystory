@@ -15,7 +15,8 @@ def main() -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("daily", help="prep → standup → CEO → work → publish")
     d.add_argument("--force", action="store_true", help="rerun even if today's standup exists")
-    sub.add_parser("wrap", help="Friday weekly wrap")
+    w = sub.add_parser("wrap", help="Friday weekly wrap")
+    w.add_argument("--force", action="store_true", help="rerun even if this week's wrap exists")
     sub.add_parser("spend", help="print month-to-date spend by agent")
     sub.add_parser("smoke", help="live check: key, all three models, JSON replies, web search (~US$0.05)")
     args = p.parse_args()
@@ -29,7 +30,7 @@ def main() -> None:
     if args.cmd == "daily":
         steps.run_daily(force=args.force)
     elif args.cmd == "wrap":
-        steps.run_wrap()
+        steps.run_wrap(force=args.force)
     elif args.cmd == "spend":
         r = config.roster()
         for role, usd in sorted(ledger.by_agent_month().items()):

@@ -393,10 +393,13 @@ def run_daily(force: bool = False) -> None:
 
 # ---------------------------------------------------------------- Friday wrap
 
-def run_wrap() -> None:
+def run_wrap(force: bool = False) -> None:
     import datetime as dt
     now = config.now()
     week = now.strftime("%G-W%V")
+    if not force and (config.COMPANY / "weekly" / f"{week}.md").exists():
+        print(f"wrap for {week} already exists; use --force to rerun")
+        return
     state = record.load_state()
     monday = (now - dt.timedelta(days=now.weekday())).strftime("%Y-%m-%d")
     standups = sorted(p for p in (config.COMPANY / "standups").glob("*.md") if p.stem >= monday)
