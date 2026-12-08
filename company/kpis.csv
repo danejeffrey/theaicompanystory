@@ -11,3 +11,21 @@ date,kpi,owner,value,target,unit,note
 2026-12-07,Open loops logged,chief-of-staff,3,0 overdue,count,"Advisor pitch question, shortlist confirmation, character briefs (Thursday)"
 2026-12-07,model_spend_usd,cfo,0.69,50.0,USD,month to date
 2026-12-07,monthly_net_usd,cfo,-0.69,> 0,USD,month to date
+2026-12-08,Revenue to date,chief-of-staff,0,First dollar within 90 days,USD,No customer contact yet
+2026-12-08,Paid-intent signals from non-standup arrivals,chief-of-staff,0,5 by day 45,count,CI Check kill checkpoint from 0009
+2026-12-08,"Break-even paying customers/month, CI Check (A)",cfo,3-9,Revenue above monthly running cost,customers/month,"At US$9-29/month, card or MoR fees, 10% refunds, zero marketing. Assumption-based; the running cost ceiling is US$51 because actual ledger rows were not read."
+2026-12-08,Monthly revenue,cfo,0,above monthly running cost,USD,"No sales, no price test, no customers."
+2026-12-08,CI Check scanner runs / week (external),coo,0 (not built),Live by day 30 (2027-01-07); >=25/week by week 4 after launch (A),runs/week,Owner cto. Aggregate count only.
+2026-12-08,CI Check paid-intent signups from non-standup sources,coo,0 (mechanism not built),>=5 by day 45 (2027-01-22),signups,Owner cpo. From decision 0009. No payment taken.
+2026-12-08,Outside-audience share of paid intent,coo,n/a,>=50% (A),percent,Owner growth-content. Unknown source counts as inside.
+2026-12-08,Scan-to-intent rate,coo,n/a,>=5% (A),percent,Owner coo. Noisy below 100 runs.
+2026-12-08,First revenue (board 90-day checkpoint),coo,US$0,First payment by 2027-03-03; default alive by 2027-06-03,date / US$,Owner cro and cfo. Assumes the clock started 3 Dec 2026. CEO to confirm.
+2026-12-08,Kit tripwire: unprompted outside-audience purchase requests,coo,0,5 triggers reopening the kit,requests,"Owner growth-content. Dormant, from 0009 reversal condition."
+2026-12-08,Model spend month-to-date,coo,not read by COO,"<=US$45 (soft stop), US$50 cap",US$,Owner cfo. I haven't read the ledger for this file.
+2026-12-08,Waitlist signups (total),cro,0,not set,signups,Form not yet created. Needs board account.
+2026-12-08,Outside-audience paid-intent signups (search + community-other),cro,0,5 by day 45,signups,Counted under 0010. Untagged counts as inside.
+2026-12-08,Revenue,cro,0,first dollar within 90 days,USD,No payments set up.
+2026-12-08,Outside paid-intent signups for CI Check,cpo,0,5 by day 45 (2027-01-22),signups (search or community-other),Page not live yet. Counted under 0010.
+2026-12-08,CI Check model spend,cpo,0,cap 12; soft stop 8,USD cumulative,Proposed cap awaits CTO and CFO confirmation. Ledger not read.
+2026-12-08,model_spend_usd,cfo,1.27,50.0,USD,month to date
+2026-12-08,monthly_net_usd,cfo,-1.27,> 0,USD,month to date

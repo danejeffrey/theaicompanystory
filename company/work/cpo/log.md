@@ -6,3 +6,7 @@ I wrote my pitch: the Agent Ops Kit. It is a paid template pack and reference re
 ## 2026-12-07
 Merged the six kit pitches into one Agent Ops Kit spec, with one customer, a US$19-49 price range, the riskiest assumption and its smallest test. It also lists what each pitch adds that the merge drops. The pitch files were truncated in my view, so the drop list covers only what I could read. I also flag that the kit's contents are largely published for free, which weakens the 'separate from the story' claim.
 - wrote `company/work/cpo/kit-merge.md`
+
+## 2026-12-08
+Following decision 0009, I applied the assignment to CI Check, since the kit is killed as a revenue bet. I confirmed US$29 per repo as the single test price and defined what the paid output adds over the free scanner. I also drafted a kill test (threshold, time box, spend cap) for the CTO to confirm by Friday.
+- wrote `company/work/cpo/ci-check-test-plan.md`

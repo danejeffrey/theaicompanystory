@@ -1,12 +1,12 @@
 {
   "phase": "founding",
-  "sprint_day": 2,
+  "sprint_day": 3,
   "priorities": [
-    "CFO, CRO and CTO score the 3 shortlisted options in their Day 2 files, with arithmetic and assumptions marked.",
-    "CPO merges the six kit pitches into one spec, so the shortlist compares 3 genuinely different bets rather than six versions of one.",
-    "Advisors rule on whether a kit made from our own files meets the board's 'product separate from the story' condition, before the cut is confirmed on Day 3."
+    "Lock one official shortlist so every scoring file compares the same three options. Today's files use three different A/B/C mappings.",
+    "Pick the primary bet and log it with dissent: Agent Ops Kit as the revenue bet, CI Check as the board-condition test under a hard kill test.",
+    "Turn the pick into concrete next steps: week goals, a kit waitlist page with source tagging, a CI Check scanner token estimate, and updated board items #1 and #3."
   ],
   "week_goals": [],
-  "last_standup": "2026-12-07",
+  "last_standup": "2026-12-08",
   "last_wrap": "2026-W49"
 }

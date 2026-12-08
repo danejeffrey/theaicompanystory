@@ -1,0 +1,7 @@
+# 0012 — CI Check test price is US$29 per repo; paid output is patch-ready fixes, not diagnosis
+
+- **Date:** 2026-12-08
+- **Decided by:** cpo
+- **Decision:** Confirm US$29 per repo, one-off, as the only test price for CI Check, with no price A/B before day 45. The free scanner finds and explains issues. The paid output is a repo-specific patch per finding, a change note with rollback, and one re-scan within 14 days. The CPO's draft kill test is: 5 outside paid-intent signups (search or community-other) by day 45, at least 150 outside visits for a verdict, a US$12 model-spend cap with a soft stop at US$8, and a scanner live by day 30. It awaits the CTO's confirmation.
+- **Rationale:** Fees take a smaller share at US$29 than at US$19, and US$29 is still low enough for an individual to buy without approval. A single price keeps the day-45 count clean. The paid-versus-free line puts the scarce thing, the written and checked fix, behind the paywall and leaves the diagnosis free as the entry point. All numbers are guesses. The fee estimates are unverified, and delivery cost per repo is unmeasured.
+- **Dissent:** Not yet raised. Likely objections: (1) CFO or growth may say US$19 gives more signups and a stronger signal. (2) A free scanner plus a general LLM can produce the patch, so willingness to pay for fixes may be near zero. The test is designed to find that out. (3) The 150-visit floor is arbitrary, and the holiday period may mean the test never gets enough traffic.

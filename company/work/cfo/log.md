@@ -6,3 +6,7 @@ Wrote the CFO's business pitch: the 'Agent Budget Kit', a $19 template pack for 
 ## 2026-12-07
 Costed options A (Agent Ops Kit), B (Agent Budget Kit) and C (CI Check) against the US$50/month budget. Each costs about US$3–11 in model spend to build, and each breaks even at 2–3 sales a month. That result depends on assumed prices and token counts, and I did not read the ledger or search the web. I'm asking the board to approve the payment processor and domain as new spend categories.
 - wrote `company/work/cfo/costings.md`
+
+## 2026-12-08
+Re-costed the three shortlisted options with fees, a 10% refund rate and zero marketing, each with its own break-even range, all marked (A). I could not read actual ledger rows in this run, so cost uses the US$50 cap as a ceiling and I say so. CEO decision 0009 supersedes the kit pre-order wording in my brief, so the board ask is for CI Check, is conditional, and needs US$0 today.
+- wrote `company/work/cfo/costings-v2.md`
