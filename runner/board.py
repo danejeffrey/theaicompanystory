@@ -47,6 +47,20 @@ def summary() -> str:
     )
 
 
+def comment(number, body: str, by: str) -> str:
+    """Add to an existing board item instead of opening a duplicate."""
+    n = str(number).lstrip("#")
+    full = f"Update from **{by}** on {config.today()}:\n\n{body}"
+    if not _gh_available():
+        record.append("company/board-queue-local.md", f"\n## Update to #{n}\n{full}\n")
+        return f"(update queued locally for #{n})"
+    try:
+        _gh("issue", "comment", n, "--body", full)
+    except subprocess.CalledProcessError:
+        return request(f"Update to #{n}", body, by)  # issue missing: fall back to a new item
+    return f"comment on #{n}"
+
+
 def request(title: str, body: str, by: str) -> str:
     """Open a board-approval issue. Returns a reference string for the record."""
     full_body = f"Raised by **{by}** on {config.today()}.\n\n{body}\n\n---\nReply with approve / decline (and any conditions), then close the issue."

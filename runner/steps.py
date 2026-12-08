@@ -125,7 +125,9 @@ CEO_SCHEMA = """Reply with JSON:
  "priorities": ["top 3 priorities for today"],
  "assignments": {"<role>": "the specific task for that role today"},
  "contested": "ONE question you want both advisors to weigh in on before deciding, or empty",
- "decisions": [{"title": "...", "decision": "...", "rationale": "...", "dissent": "strongest opposing view"}]}
+ "decisions": [{"title": "...", "decision": "...", "rationale": "...", "dissent": "strongest opposing view", "supersedes": []}]}
+"supersedes" lists the numbers of earlier decisions this one replaces (e.g. [8]). If two standing decisions
+conflict, issue one that supersedes the wrong one. Never leave contradictory decisions standing.
 Roles you can assign: chief-of-staff, cfo, coo, cro, growth-content, cpo, cto.
 Only assign work that moves the company forward today; leaving a role unassigned saves budget."""
 
@@ -158,7 +160,7 @@ def ceo(day: Day) -> None:
 {day.board}
 
 ## Recent decisions
-{record.recent_decisions(3)}
+{record.recent_decisions(6)}
 
 ## Work so far
 {record.work_digest(max_chars_each=800, max_total=8000)}
@@ -204,7 +206,8 @@ def _consult_advisors(day: Day, question: str) -> None:
 {advice}
 
 Decide. Reply with JSON:
-{{"title": "...", "decision": "...", "rationale": "...", "dissent": "the strongest view you overruled"}}"""
+{{"title": "...", "decision": "...", "rationale": "...", "dissent": "the strongest view you overruled", "supersedes": []}}
+("supersedes": numbers of earlier decisions this replaces.)"""
     try:
         d = extract_json(ask("ceo", "ceo-decision", prompt, essential=True, max_tokens=800,
                              mock={"title": question[:60], "decision": "Proceed cautiously.",
@@ -220,12 +223,15 @@ Decide. Reply with JSON:
 WORK_SCHEMA = """Reply with JSON:
 {"summary": "what you did, 1-3 sentences (this is published)",
  "files": [{"path": "company/work/<your-role>/<name>.md", "content": "full file content"}],
- "board_requests": [{"title": "...", "body": "what you need the board to approve and why"}],
- "decisions": [{"title": "...", "decision": "...", "rationale": "...", "dissent": "..."}],
+ "board_requests": [{"title": "...", "body": "what you need the board to approve and why", "update_issue": null}],
+ "decisions": [{"title": "...", "decision": "...", "rationale": "...", "dissent": "...", "supersedes": []}],
  "kpis": [{"kpi": "...", "value": "...", "target": "...", "unit": "...", "note": "..."}]}
 Paths you may write: company/work/<anything>, company/plan/, company/backlog.md,
 company/kpis.md, products/<anything>, and your own agents/<your-role>/role.md (only to fill in your
-Character section — keep the rest of the file unchanged). Leave lists empty when not needed.
+Character section — keep the rest of the file unchanged). Leave lists empty when not needed. Board requests: check the board queue below first. To change or add
+to an existing item, set "update_issue" to its number (e.g. 5) — that adds a comment instead of a duplicate.
+Only open a new item for a genuinely new question. "supersedes" works as for the CEO: numbers of decisions
+in your own area that this one replaces.
 Decisions only for calls inside your own area, and only via the "decisions" list (never as files): the
 runner numbers and files them. Don't re-log decisions someone else already made."""
 
@@ -255,6 +261,9 @@ def work(day: Day) -> None:
 
 ## Current work across the company
 {digest}
+
+## Board queue (open and recent items)
+{day.board}
 
 ## Your current role file
 {config.role_text(role)}
@@ -288,7 +297,10 @@ def _apply_work(day: Day, role: str, out: dict) -> None:
         elif path:
             refused.append(path)
     for b in out.get("board_requests", []) or []:
-        ref = board.request(b.get("title", "Untitled request"), b.get("body", ""), role)
+        if b.get("update_issue"):
+            ref = board.comment(b["update_issue"], f"**{b.get('title', '')}**\n\n{b.get('body', '')}", role)
+        else:
+            ref = board.request(b.get("title", "Untitled request"), b.get("body", ""), role)
         day.board_requests.append(f"{role}: {b.get('title')} → {ref}")
     for d in out.get("decisions", []) or []:
         day.decisions.append(record.write_decision(d, role))

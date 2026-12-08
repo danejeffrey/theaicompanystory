@@ -94,8 +94,31 @@ def work_digest(max_chars_each: int = 1500, max_total: int = 14000) -> str:
 
 
 def recent_decisions(n: int = 5) -> str:
-    files = sorted((config.COMPANY / "decisions").glob("*.md"))[-n:]
-    return "\n\n".join(f.read_text().strip() for f in files) or "(none)"
+    """The last n decisions. Superseded ones are shown as one line so nobody works to them."""
+    out = []
+    for f in sorted((config.COMPANY / "decisions").glob("*.md"))[-n:]:
+        text = f.read_text().strip()
+        status = next((ln for ln in text.splitlines() if "**Status:** Superseded" in ln), "")
+        out.append(f"{text.splitlines()[0]} — SUPERSEDED, do not follow ({status.split('**Status:**')[1].strip()})"
+                   if status else text)
+    return "\n\n".join(out) or "(none)"
+
+
+def mark_superseded(number, by_rel: str) -> bool:
+    """Append a Superseded status to decision `number`. Returns False if it doesn't exist."""
+    try:
+        n = int(str(number).lstrip("#").split("-")[0])
+    except ValueError:
+        return False
+    matches = sorted((config.COMPANY / "decisions").glob(f"{n:04d}-*.md"))
+    if not matches:
+        return False
+    by = Path(by_rel).stem[:4]
+    for f in matches:  # duplicates from before numbering was fixed share a number; mark them all
+        text = f.read_text()
+        if "**Status:** Superseded" not in text:
+            f.write_text(text.rstrip("\n") + f"\n- **Status:** Superseded by {by} on {config.today()}\n")
+    return True
 
 
 def next_decision_number() -> int:
@@ -123,6 +146,9 @@ def write_decision(d: dict, by: str) -> str:
         f"- **Rationale:** {d.get('rationale', '')}\n"
         f"- **Dissent:** {d.get('dissent') or 'None recorded'}\n"
     ))
+    replaced = [str(s) for s in (d.get("supersedes") or []) if mark_superseded(s, rel)]
+    if replaced:
+        append(rel, "- **Supersedes:** " + ", ".join(f"{int(str(s).lstrip('#').split('-')[0]):04d}" for s in replaced) + "\n")
     return rel
 
 
