@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 
 from . import board, config, ledger, llm, record
@@ -326,7 +327,7 @@ def publish(day: Day) -> None:
     md = [f"# Standup — {day.date}", "", f"_{day.phase_line()}_", "",
           f"**Spend today:** US${spend_today:.2f} · **Month to date:** US${mtd:.2f} of US${budget:.0f} · "
           f"**Revenue MTD:** US${revenue:.2f} · **Net MTD:** US${revenue - mtd:.2f}", "",
-          "## Agenda (Chief of Staff)", "", day.agenda.strip(), "", "## Updates", "", _fmt_updates(day.updates), ""]
+          "## Agenda (Chief of Staff)", "", re.sub(r"^#{1,6}\s+", "#### ", day.agenda.strip(), flags=re.M), "", "## Updates", "", _fmt_updates(day.updates), ""]
     if day.ceo:
         md += ["## CEO", "", day.ceo.get("summary", ""), "", "**Today's priorities:**"]
         md += [f"{i}. {p}" for i, p in enumerate(day.ceo.get("priorities", []), 1)]

@@ -7,6 +7,9 @@ company:
   timezone: Australia/Sydney
   monthly_budget_usd: 50.0     # hard cap also set as a Claude Console spend limit
   soft_stop_usd: 45.0          # above this, only standup + publish run
+  # CI Check waitlist (Tally, created by the board 2026-12-08). Always append ?src=<tag>
+  # per company/work/cro/waitlist-spec.md, e.g. ?src=standup, ?src=repo, ?src=bip-post.
+  waitlist_url: https://tally.so/r/QoD8XA
   # Server-side web search tool. Check the current tool version string at
   # https://platform.claude.com/docs before enabling.
   web_search:

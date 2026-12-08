@@ -29,6 +29,10 @@ def shared_context() -> str:
     lines = ["# Company charter", (config.ROOT / "charter.md").read_text(), "", "# Who works here"]
     for role, a in r["agents"].items():
         lines.append(f"- {role}: {a['title']} (reports to {a['reports_to']})")
+    if r["company"].get("waitlist_url"):
+        lines += ["", "# Waitlist",
+                  f"- CI Check waitlist form: {r['company']['waitlist_url']} . Every link you publish must add a source tag, "
+                  "e.g. ?src=standup, ?src=repo or ?src=bip-post (see company/work/cro/waitlist-spec.md). The HQ site uses ?src=hq."]
     lines += [
         "",
         "# Ground rules for every response",
