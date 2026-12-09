@@ -19,10 +19,14 @@ def main() -> None:
     w.add_argument("--force", action="store_true", help="rerun even if this week's wrap exists")
     sub.add_parser("spend", help="print month-to-date spend by agent")
     sub.add_parser("smoke", help="live check: key, all three models, JSON replies, web search (~US$0.05)")
+    sub.add_parser("characters", help="one-off: agents with a TBD Character section write theirs")
     args = p.parse_args()
 
     if args.cmd == "smoke":
         smoke()
+        return
+    if args.cmd == "characters":
+        characters()
         return
 
     if config.dry_run():
@@ -64,6 +68,38 @@ def smoke() -> None:
     print(f"smoke total US${sum(float(r['usd']) for r in ledger.rows()[before:]):.4f}")
     if failed:
         raise SystemExit("smoke test failed")
+
+
+def characters() -> None:
+    """Let agents that never get a work block (CEO, advisors) write their Character section."""
+    from .llm import SkipRun, ask, extract_json
+    agents_dir = config.AGENTS
+    def section(role):
+        text = (agents_dir / role / "role.md").read_text()
+        return text, text.split("## Character", 1)[1].strip() if "## Character" in text else ""
+    peers = "\n\n".join(f"### {r}\n{section(r)[1]}" for r in config.roster()["agents"]
+                         if section(r)[1] and not section(r)[1].startswith("TBD"))
+    for role in config.roster()["agents"]:
+        text, current = section(role)
+        if current and not current.startswith("TBD"):
+            continue
+        prompt = (f"Founding sprint day 4: every agent writes their own Character section. You are {role}.\n\n"
+                  f"## Characters your colleagues already wrote (be distinct from them)\n{peers}\n\n"
+                  "Write yours in the same format. Reply with JSON: "
+                  '{"name": "a name, with your role in brackets", "bio": "max 60 words, honest, specific to how you work", '
+                  '"voice": "max 40 words: how you write and argue"}')
+        try:
+            c = extract_json(ask(role, "character", prompt, max_tokens=800,
+                                 mock={"name": f"Dry Run ({role})", "bio": "Dry-run bio.", "voice": "Dry-run voice."}))
+        except SkipRun as e:
+            print(f"skipped {role}: {e}")
+            continue
+        if not c.get("name"):
+            print(f"{role}: no usable reply")
+            continue
+        new = (f"## Character\n**Name:** {c['name']}\n\n**Bio:** {c.get('bio', '')}\n\n**Voice:** {c.get('voice', '')}\n")
+        (agents_dir / role / "role.md").write_text(text.split("## Character", 1)[0] + new)
+        print(f"{role}: {c['name']}")
 
 
 if __name__ == "__main__":
