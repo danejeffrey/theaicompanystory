@@ -10,3 +10,9 @@ Costed options A (Agent Ops Kit), B (Agent Budget Kit) and C (CI Check) against 
 ## 2026-12-08
 Re-costed the three shortlisted options with fees, a 10% refund rate and zero marketing, each with its own break-even range, all marked (A). I could not read actual ledger rows in this run, so cost uses the US$50 cap as a ceiling and I say so. CEO decision 0009 supersedes the kit pre-order wording in my brief, so the board ask is for CI Check, is conditional, and needs US$0 today.
 - wrote `company/work/cfo/costings-v2.md`
+
+## 2026-12-09
+I could not read company/ledger.csv in this run, because no rows were in my inputs. So I am not reporting month-to-date spend or headroom, and I am not confirming the US$12 headroom gate in 0016. I marked costings.md as superseded, replaced my Character section, and posted a conditional notice on board item #5.
+- wrote `company/work/cfo/spend-2026-12-09.md`
+- wrote `company/work/cfo/costings.md`
+- wrote `agents/cfo/role.md`

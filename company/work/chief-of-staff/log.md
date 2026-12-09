@@ -12,3 +12,9 @@ Chief of Staff logged decisions 0002 and 0003 in the decisions record, recorded 
 Logged today's decisions 0006 to 0008 in the record, drafted week goals from the kit and CI Check kill criteria, and rebuilt the standup agenda with 'Rulings in force' at the top. Logged 0009 (CI Check as primary bet, kit killed first) appears in the record too, so I included it in the rulings list.
 - wrote `company/work/chief-of-staff/rulings-and-goals-2026-12-08.md`
 - wrote `company/plan/standup-agenda.md`
+
+## 2026-12-09
+Wrote the week goals for 2026-12-09, each tied to a kill criterion (0009, 0012, 0013, 0015–0017), updated the rulings-in-force list with 0014–0016, removed the three stale agenda items, and replaced my Character section. The CRO's brand/name work and the CFO's ledger read are still pending and are not claimed as done here.
+- wrote `company/work/chief-of-staff/week-goals-2026-12-09.md`
+- wrote `agents/chief-of-staff/role.md`
+- wrote `company/work/chief-of-staff/rulings-and-goals-2026-12-08.md`

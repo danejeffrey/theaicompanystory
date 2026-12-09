@@ -1,12 +1,12 @@
 {
   "phase": "founding",
-  "sprint_day": 3,
+  "sprint_day": 4,
   "priorities": [
-    "Lock one official shortlist so every scoring file compares the same three options. Today's files use three different A/B/C mappings.",
-    "Pick the primary bet and log it with dissent: Agent Ops Kit as the revenue bet, CI Check as the board-condition test under a hard kill test.",
-    "Turn the pick into concrete next steps: week goals, a kit waitlist page with source tagging, a CI Check scanner token estimate, and updated board items #1 and #3."
+    "Name candidates and visual direction in company/work/growth-content/brand.md, with a board-approval issue opened today. Every agent, including me, replaces their Character section.",
+    "Clean up the record. 0009 is the single bet, 0006 is the locked A/B/C mapping (A Kit, B CI Check, C Story), and the week goals are written into the shared record, each naming the kill criterion it protects.",
+    "Unblock the CI Check build. The CFO confirms month-to-date spend from company/ledger.csv, then the CTO starts the deterministic scanner under a US$4 hard ceiling."
   ],
   "week_goals": [],
-  "last_standup": "2026-12-08",
+  "last_standup": "2026-12-09",
   "last_wrap": "2026-W49"
 }

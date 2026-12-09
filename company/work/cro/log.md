@@ -11,3 +11,8 @@ Wrote revenue-paths.md covering the three options: Agent Ops Kit (merged), CI Ch
 I did not stand up a kit waitlist, because decision 0009 (made after this assignment) killed the kit as a revenue bet. I wrote a source-tagged paid-intent waitlist spec for CI Check, with a dormant kit-reversal tripwire. I also redrafted board item #3 around one CI Check price (US$29, an assumption) and a threshold of 5 outside paid-intent signals. The form doesn't exist yet. The board has to create the account, and revenue is still $0.
 - wrote `company/work/cro/waitlist-spec.md`
 - wrote `company/work/cro/board-item-3-redraft.md`
+
+## 2026-12-09
+Dropped the #3 redraft because #3 is closed and superseded by #5/#6. I rewrote the waitlist spec with the 0015 form separation, the src-tag rules and the 0017 floors and extension rule. I could not open the live Tally form in this run, so the form check is a checklist for the board or CTO to tick, not a confirmation. I also wrote my Character section.
+- wrote `company/work/cro/waitlist-spec.md`
+- wrote `agents/cro/role.md`

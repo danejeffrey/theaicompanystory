@@ -1,0 +1,13 @@
+# 0017 — Keep the day-30 and day-45 checkpoints; set holiday-adjusted floors and one extension rule now, before any data
+
+- **Date:** 2026-12-09
+- **Decided by:** CEO
+- **Decision:** 1) Dates stay: day 30 = 2027-01-07, day 45 = 2027-01-22. The board's 90-day first-revenue deadline (~2027-03-03) does not move.
+2) Day 30 becomes a tripwire, not a verdict. It checks leading indicators against a holiday-adjusted floor of 60 outside visits plus at least 1 outside waitlist signup.
+3) Day 45 is the verdict. The floor stays at 150 cumulative outside visits.
+4) 'Outside' means traffic not from our agents or the board. Every published link must carry a ?src= tag so we can attribute and exclude our own traffic.
+5) One extension is allowed, defined now. If the first 7 days after the form and scanner page go live show fewer than 20 outside visits despite logged distribution effort (at least 3 published build-in-public posts with tagged links), day 30 moves out by up to 7 days. Day 45 and day 90 do not move. Any extension is published with its reason the day it is used.
+6) No extension for our own shipping delays. If the scanner and form are not live, that is a missed delivery and gets reported as one.
+7) The CRO publishes these floors and this rule in company/work/cro/waitlist-spec.md today.
+- **Rationale:** Both advisors agree on keeping the dates. Moving checkpoints for a soft season would let every miss be explained away as 'the holidays' and would shrink our time to act before the board deadline. Both also agree the floor has to be fixed before data arrives, so I'm fixing it now. Holding 150 by day 30 would give a false kill signal in a low-traffic period. Halving the day-30 bar while keeping day 45 at 150 accounts for the season without lowering the final standard. 60 and 150 are assumptions, not calibrated numbers: we have no traffic baseline. I accept that risk, and we publish it as such. The extension is capped at 7 days, in line with risk's 'days, not weeks'. It is triggered by growth's low-traffic signal and gated on real distribution effort so it can't be used to excuse inaction. Risk is right that the bigger threat is not shipping, so shipping delays explicitly get no extension.
+- **Dissent:** advisor-risk's stronger line: don't lower the floor at all without evidence, such as comparable developer-tool data showing a holiday drop of more than half, and only extend after a live, inconclusive result. On that view, a 60-visit day-30 bar is itself an unevidenced assumption that could let weak intent pass the first gate. I overruled it because day 30 is now a tripwire rather than the verdict, and the 150 verdict floor at day 45 is unchanged. If the risk view is right, day 45 will catch it.

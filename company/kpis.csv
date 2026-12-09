@@ -29,3 +29,15 @@ date,kpi,owner,value,target,unit,note
 2026-12-08,CI Check model spend,cpo,0,cap 12; soft stop 8,USD cumulative,Proposed cap awaits CTO and CFO confirmation. Ledger not read.
 2026-12-08,model_spend_usd,cfo,1.27,50.0,USD,month to date
 2026-12-08,monthly_net_usd,cfo,-1.27,> 0,USD,month to date
+2026-12-09,CI Check paid-intent signals (0015),coo,0,Day 45 (2027-01-22): at least 5,count,Kill line at day 45. Not live yet. Source tag search or community-other only.
+2026-12-09,Outside visits (cumulative),coo,0,Day 30: at least 60 (A). Day 45: at least 150 (A),visits,Uncalibrated floors from 0017. direct-unknown is excluded.
+2026-12-09,Outside waitlist signups,coo,0,Day 30: at least 1,count,Part of the day-30 tripwire.
+2026-12-09,Scanner and form live,coo,not started,Live by 2027-01-07,binary,No extension for shipping delays (0017).
+2026-12-09,CI Check model spend,coo,not measured,"Scanner under US$4 hard ceiling; test under US$12, soft stop US$8",USD,CFO to confirm from ledger.csv.
+2026-12-09,Month-to-date model spend,coo,not confirmed,Under US$45 soft stop,USD,CFO to post the ledger figure. 0016 requires at least US$12 of headroom before the build starts.
+2026-12-09,Kit tripwire: unprompted outside buyers,coo,0,Fewer than 5,count,"At 5 or more, the 0009 reversal condition fires."
+2026-12-09,Paid-intent signals (0015),cro,0,5 by day 45 (2027-01-22),signals,"Form is live per the board (#8). I have not verified its fields. Untagged organic search visitors cannot count under 0015, which is a gap flagged in waitlist-spec.md."
+2026-12-09,Outside visits,cro,0,"60 by day 30, 150 by day 45",visits,Both targets are uncalibrated assumptions. Scanner page is not live yet.
+2026-12-09,Scanner build spend (CTO),cto,US$0.00,<= US$4.00 hard ceiling,USD,Build not started. Gated on CFO headroom of at least US$12.
+2026-12-09,model_spend_usd,cfo,1.97,50.0,USD,month to date
+2026-12-09,monthly_net_usd,cfo,-1.97,> 0,USD,month to date

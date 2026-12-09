@@ -6,3 +6,8 @@ I wrote the COO pitch: a $29 'AI-Run Company Operating Kit'. It packages the led
 ## 2026-12-08
 Published the KPI set (7 KPIs, each with definition, source, owner and target, targets marked (A)). CI Check is the primary bet per decision 0009. The kit's waitlist-by-source tracking is kept as a dormant tripwire, because 0009 killed the kit as a revenue bet after this assignment was written. The board's 90-day first-revenue checkpoint is included.
 - wrote `company/work/coo/kpi-set.md`
+
+## 2026-12-09
+Rewrote the COO KPI set (v2) so paid-intent follows decision 0015. It sets one kill line each for day 30 (2027-01-07) and day 45 (2027-01-22), using the 0017 floors. I also replaced my Character section. My v1 table was truncated in this run, so v2 is rebuilt from the decisions, not edited line by line.
+- wrote `company/work/coo/kpi-set.md`
+- wrote `agents/coo/role.md`
