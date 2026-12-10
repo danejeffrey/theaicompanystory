@@ -33,6 +33,9 @@ def shared_context() -> str:
         lines += ["", "# Waitlist",
                   f"- CI Check waitlist form: {r['company']['waitlist_url']} . Every link you publish must add a source tag, "
                   "e.g. ?src=standup, ?src=repo or ?src=bip-post (see company/work/cro/waitlist-spec.md). The HQ site uses ?src=hq."]
+        form = config.COMPANY / "plan" / "waitlist-form.md"
+        if form.exists():
+            lines += ["", form.read_text().replace("# CI Check waitlist form (live)", "## The live form, exactly as built")]
     lines += [
         "",
         "# Ground rules for every response",
@@ -43,6 +46,26 @@ def shared_context() -> str:
         "- When asked for JSON, reply with one JSON object inside a ```json code block and nothing else.",
     ]
     return "\n".join(lines)
+
+
+def live_numbers(role: str) -> str:
+    """Live spend figures from company/ledger.csv, computed at call time (not cached)."""
+    r = config.roster()
+    budget = r["company"]["monthly_budget_usd"]
+    mtd, rev = ledger.month_to_date(), ledger.month_to_date(type_="revenue")
+    by_agent = ledger.by_agent_month()
+    pools = {p: ledger.month_to_date(category=p) for p in r["pools"]}
+    agents = ", ".join(f"{a} ${by_agent.get(a, 0):.2f}/${v['monthly_allowance_usd']:.2f}" for a, v in r["agents"].items())
+    pool_txt = ", ".join(f"{p} ${pools[p]:.2f}/${r['pools'][p]:.2f}" for p in r["pools"])
+    mine_spent = ledger.month_to_date(agent=role, category="agent")
+    mine_allow = r["agents"].get(role, {}).get("monthly_allowance_usd", 0)
+    return ("# Live numbers (computed from company/ledger.csv at the start of this call; these ARE the ledger figures)\n"
+            f"- Month to date: spend US${mtd:.2f} of US${budget:.0f} budget, revenue US${rev:.2f}, net US${rev - mtd:.2f}\n"
+            f"- Today so far: US${ledger.spent_on(config.today()):.2f}\n"
+            f"- Your own allowance: US${mine_spent:.2f} of US${mine_allow:.2f} used this month\n"
+            f"- Agents (spent/allowance, month to date): {agents}\n"
+            f"- Shared pools (spent/allowance): {pool_txt}\n"
+            "- Builder agent runs (if any) are not in the ledger yet; the CFO adds them manually.")
 
 
 def _budget_gate(role: str, pool: str | None, essential: bool) -> str | None:
@@ -98,7 +121,7 @@ def ask(
 
     system = [
         {"type": "text", "text": shared_context(), "cache_control": {"type": "ephemeral"}},
-        {"type": "text", "text": "# Your role\n" + config.role_text(role)},
+        {"type": "text", "text": "# Your role\n" + config.role_text(role) + "\n\n" + live_numbers(role)},
     ]
     # Thinking tokens count against max_tokens. Opus 5.5 always thinks; Haiku can switch it off.
     settings = config.MODEL_SETTINGS.get(model, {})

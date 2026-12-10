@@ -15,7 +15,7 @@ company:
   web_search:
     enabled: true
     tool_type: web_search_20250305
-    max_uses_per_call: 3
+    max_uses_per_call: 5
 
 # Shared pools that don't belong to one agent.
 pools:
