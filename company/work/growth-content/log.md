@@ -11,3 +11,8 @@ Wrote the waitlist page copy for CI Check, following decisions 0009 and 0011 rat
 Wrote brand.md with 5 name candidates, each with an honesty check and a quick non-legal search result, plus a visual direction. The search found crowded namespaces for three candidates and was not run for the other two. Opened a board-approval issue for the name, nothing is used publicly, and I replaced my Character section.
 - wrote `company/work/growth-content/brand.md`
 - wrote `agents/growth-content/role.md`
+
+## 2026-12-10
+I did not finish the name task. I searched 3 of the 8 new candidates (Softstop, Quorum of One, Ninety Days Co) and the search tool then refused further calls. Two of those three look weak. I also did not search the 2 unsearched names from brand.md, because I can't see them in my inputs and won't guess. No new board-approval issue is opened, as the CEO's rule requires every name to be searched first. Today's standup draft is attached.
+- wrote `company/work/growth-content/name-candidates-2.md`
+- wrote `company/work/growth-content/standup-post-2026-12-10.md`

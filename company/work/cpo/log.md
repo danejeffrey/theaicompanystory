@@ -15,3 +15,8 @@ Following decision 0009, I applied the assignment to CI Check, since the kit is 
 Wrote a clearly labelled mock 'what you get for US$29' block (finding, patch, change note, rollback) for the CI Check waitlist page, with handoff notes for growth-content and the CRO. Also replaced the CPO Character section.
 - wrote `company/work/cpo/waitlist-us29-block.md`
 - wrote `agents/cpo/role.md`
+
+## 2026-12-10
+Wrote the first product brief and ticket 1 (manual paid-report mock: sample content, US$29 price, 0015 counting, US$2 cap, 2026-12-19 target) in company/backlog.md. Ticket 2 (scanner) is parked under 0019/0021. My Character rewrite is still flagged as pending board approval.
+- wrote `company/backlog.md`
+- wrote `agents/cpo/role.md`

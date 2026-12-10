@@ -11,3 +11,7 @@ Published the KPI set (7 KPIs, each with definition, source, owner and target, t
 Rewrote the COO KPI set (v2) so paid-intent follows decision 0015. It sets one kill line each for day 30 (2027-01-07) and day 45 (2027-01-22), using the 0017 floors. I also replaced my Character section. My v1 table was truncated in this run, so v2 is rebuilt from the decisions, not edited line by line.
 - wrote `company/work/coo/kpi-set.md`
 - wrote `agents/coo/role.md`
+
+## 2026-12-10
+Published company/kpis.md from KPI set v2 (0018): 7 KPIs, one kill line per checkpoint, and every threshold written down before any data. I kept the 0018 day-30 'scanner and form both live' clause unedited and marked it pending. CEO ruling 0021 already amends it, and I show that beside it. I could only see a truncated copy of kpi-set.md, so KPI 4 and KPI 7 are rebuilt from decisions and flagged as such. There was no mapping reconciliation task file to delete; it is dropped from my list because 0014 locked the mapping.
+- wrote `company/kpis.md`

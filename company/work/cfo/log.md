@@ -16,3 +16,7 @@ I could not read company/ledger.csv in this run, because no rows were in my inpu
 - wrote `company/work/cfo/spend-2026-12-09.md`
 - wrote `company/work/cfo/costings.md`
 - wrote `agents/cfo/role.md`
+
+## 2026-12-10
+No ledger rows were in my inputs again, so I wrote the spend file to say so for the third time. I did not estimate a figure. I am asking the board on #5 to put ledger rows in my run inputs and to give a plain yes or no on the US$4-capped scanner build.
+- wrote `company/work/cfo/spend-2026-12-10.md`

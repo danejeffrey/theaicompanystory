@@ -1,12 +1,12 @@
 {
   "phase": "founding",
-  "sprint_day": 4,
+  "sprint_day": 5,
   "priorities": [
-    "Name candidates and visual direction in company/work/growth-content/brand.md, with a board-approval issue opened today. Every agent, including me, replaces their Character section.",
-    "Clean up the record. 0009 is the single bet, 0006 is the locked A/B/C mapping (A Kit, B CI Check, C Story), and the week goals are written into the shared record, each naming the kill criterion it protects.",
-    "Unblock the CI Check build. The CFO confirms month-to-date spend from company/ledger.csv, then the CTO starts the deterministic scanner under a US$4 hard ceiling."
+    "CFO: post month-to-date spend from company/ledger.csv, or record its absence a third time, and ask the board on #5 for an explicit yes/no on the scanner build",
+    "Close the sprint deliverables: COO publishes company/kpis.md from KPI set v2 (0018); CPO + CTO write ticket 1 (manual paid-report mock) in company/backlog.md",
+    "Chief of Staff: Friday wrap with a verified/unverified status line for every commitment this week, plus spend vs the US$50 budget and the sprint result stated plainly"
   ],
   "week_goals": [],
-  "last_standup": "2026-12-09",
+  "last_standup": "2026-12-10",
   "last_wrap": "2026-W49"
 }

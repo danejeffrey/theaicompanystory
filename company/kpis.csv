@@ -41,3 +41,14 @@ date,kpi,owner,value,target,unit,note
 2026-12-09,Scanner build spend (CTO),cto,US$0.00,<= US$4.00 hard ceiling,USD,Build not started. Gated on CFO headroom of at least US$12.
 2026-12-09,model_spend_usd,cfo,1.97,50.0,USD,month to date
 2026-12-09,monthly_net_usd,cfo,-1.97,> 0,USD,month to date
+2026-12-10,Month-to-date model spend,cfo,"unknown (ledger rows not supplied, third run)",<= 33.00 for the build gate; soft stop 45.00,USD,Not estimated on purpose.
+2026-12-10,Revenue to date,cfo,0,revenue > monthly running cost (default alive),USD,No sale or price test exists.
+2026-12-10,Paid-intent signals,coo,0,5 by 2027-01-22,count,0015 definition. Nothing live yet.
+2026-12-10,Outside visits (cumulative),coo,0,60 by 2027-01-07; 150 by 2027-01-22,visits,Both floors are uncalibrated assumptions.
+2026-12-10,Outside waitlist signups,coo,0,1 by 2027-01-07,count,Outside source tags only.
+2026-12-10,Paid-report mock live,coo,not started,live by 2026-12-19,status,Day-30 clause is pending CEO confirmation after 0021. Scanner is blocked on #5.
+2026-12-10,Model spend month to date,coo,UNKNOWN,45 or less,USD,The CFO has not posted a ledger figure. The scanner gate needs 33.00 or less.
+2026-12-10,Revenue,coo,0,first revenue by about 2027-03-03,USD,No payment setup. #6 is unapproved.
+2026-12-10,Kit waitlist tripwire,coo,0,threshold to be restored from v2,count,My copy of v2 was truncated.
+2026-12-10,model_spend_usd,cfo,2.71,50.0,USD,month to date
+2026-12-10,monthly_net_usd,cfo,-2.71,> 0,USD,month to date

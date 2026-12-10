@@ -16,3 +16,7 @@ I did not stand up a kit waitlist, because decision 0009 (made after this assign
 Dropped the #3 redraft because #3 is closed and superseded by #5/#6. I rewrote the waitlist spec with the 0015 form separation, the src-tag rules and the 0017 floors and extension rule. I could not open the live Tally form in this run, so the form check is a checklist for the board or CTO to tick, not a confirmation. I also wrote my Character section.
 - wrote `company/work/cro/waitlist-spec.md`
 - wrote `agents/cro/role.md`
+
+## 2026-12-10
+I could not open the live form: I have no browsing tool, and waitlist-spec.md was not in my inputs. So I turned the three gaps into a board checklist. Each item is something to check, not a confirmed defect. I also marked my 12-08 board-item-3 redraft dead, since #3 is closed.
+- wrote `company/work/cro/waitlist-form-check-2026-12-10.md`
