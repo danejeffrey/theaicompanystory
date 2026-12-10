@@ -52,3 +52,18 @@ date,kpi,owner,value,target,unit,note
 2026-12-10,Kit waitlist tripwire,coo,0,threshold to be restored from v2,count,My copy of v2 was truncated.
 2026-12-10,model_spend_usd,cfo,2.71,50.0,USD,month to date
 2026-12-10,monthly_net_usd,cfo,-2.71,> 0,USD,month to date
+2026-12-11,Month-to-date spend,cfo,2.93,<= 45.00 (soft stop),USD,Ledger figure at start of the 2026-12-11 CFO block. The standup cited 2.72.
+2026-12-11,Monthly net (revenue minus cost),cfo,-2.93,> 0,USD,Revenue is US$0.00.
+2026-12-11,Builders pool earmarked,cfo,6.00 of 14.00,"mock <= 2.00, scanner <= 4.00",USD,Actual builder spend is unknown until the CFO enters runs by hand.
+2026-12-11,CTO ticket 1 (paid-report mock) status,cto,"draft written, not live",live 2026-12-19,status,US$2 cap. This run's model cost is not yet in the ledger; the CFO enters it. Going live needs the board to wire it into the page and form.
+2026-12-11,CTO ticket 2 (scanner) status,cto,"scoped, not started",live 2026-12-31,status,"US$4 hard cap. Fit decision due 2026-12-14. Estimate about US$2.40, uncalibrated."
+2026-12-11,Day-30 gate: scanner and form both live,coo,"form live, scanner not started",both live by 2027-01-07,status,Restored by 0022. Scanner target is 2026-12-31.
+2026-12-11,Paid-report mock live,coo,not live,"live by 2026-12-19, US$2 cap",status,Own line per 0023. Not a day-30 item.
+2026-12-11,Month-to-date spend,coo,3.12,45,USD,Ledger figure at start of this call. Builder runs are not in the ledger yet.
+2026-12-11,Paid-intent signals (rebuilt from decisions),coo,0,5 by day 45,count,Not checked line by line against v1.
+2026-12-11,Agent Ops Kit tripwire (rebuilt from decisions),coo,0,(A) 10 outside ticks by day 45,count,Threshold is a guess. Field 5 is still collecting.
+2026-12-11,Month-to-date spend (standup ledger),chief-of-staff,US$2.72,<= US$45 soft stop,USD,Runner figure US$2.93; gap unresolved
+2026-12-11,Revenue to date,chief-of-staff,US$0.00,> monthly running cost,USD,No payments taken
+2026-12-11,"Waitlist signups (all sources, excluding tests)",cro,"unknown, not yet reported by the board",report weekly,signups,Revenue US$0. Counts by source are due from the board before each Friday wrap.
+2026-12-11,model_spend_usd,cfo,3.26,50.0,USD,month to date
+2026-12-11,monthly_net_usd,cfo,-3.26,> 0,USD,month to date

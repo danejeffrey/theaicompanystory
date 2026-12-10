@@ -22,3 +22,7 @@ Wrote the week goals for 2026-12-09, each tied to a kill criterion (0009, 0012, 
 ## 2026-12-10
 Friday wrap drafted as an audit (weekly commitments, spend marked unconfirmed, KPI status, advisor critique, next-week goals), with week-goals goal 1 corrected to the scanner pause. The CFO has posted no ledger read, so spend is unconfirmed; the scanner is blocked on board #5.
 - wrote `company/work/chief-of-staff/week-goals-2026-12-09.md`
+
+## 2026-12-11
+Friday wrap for 2026-12-11, with the 12-10 file relabelled as a midweek audit. Commitments are marked verified or unverified against the files, spend is US$2.72 of US$50 (CFO's runner figure US$2.93 is the spend of record), and the 0019/0021 reversal and the missed-ledger admission are stated. Week-goals and decisions are linked from the record rather than repeated.
+- wrote `company/work/chief-of-staff/friday-wrap-2026-12-11.md`

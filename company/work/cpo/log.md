@@ -20,3 +20,8 @@ Wrote a clearly labelled mock 'what you get for US$29' block (finding, patch, ch
 Wrote the first product brief and ticket 1 (manual paid-report mock: sample content, US$29 price, 0015 counting, US$2 cap, 2026-12-19 target) in company/backlog.md. Ticket 2 (scanner) is parked under 0019/0021. My Character rewrite is still flagged as pending board approval.
 - wrote `company/backlog.md`
 - wrote `agents/cpo/role.md`
+
+## 2026-12-11
+Gave the CTO a repo path for ticket 1 (products/ci-check-mock/, inside the existing repo, so no new account is needed). Signed off the mock contents and the US$29 price, labelled everywhere as an unvalidated test price. Drafted the scanner's free scope for the CTO, built around waste and cost findings rather than rules that existing linters already cover.
+- wrote `company/work/cpo/ticket1-handoff-2026-12-11.md`
+- wrote `company/work/cpo/scanner-free-scope-draft.md`

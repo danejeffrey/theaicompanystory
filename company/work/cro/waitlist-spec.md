@@ -1,54 +1,59 @@
-# CI Check waitlist spec (CRO, 2026-12-09)
+# CI Check waitlist: spec, source tags and board checklist
 
-Status: spec. Page copy is unbranded until the board rules on the company name. Inbound waitlist copy does not need board approval. Revenue to date: US$0. Paid-intent signals to date: 0.
+Owner: CRO. Updated 2026-12-11. Status: **form NOT verified by the CRO.** Evidence on record: the board built and tested it on 2026-12-08, and said on #10 that the hidden src field, the US$29 option and the paid/free split are live. I have not seen the form or any submission. Revenue to date: US$0. Signups by source: not yet reported by the board.
 
-This file replaces the earlier version. It follows 0015 (paid-intent definition), 0017 (floors and extension rule) and 0018 (KPI kill lines).
+## The form (as described by the board)
+- URL: https://tally.so/r/QoD8XA (Tally, free plan). Only the board can edit it. Any change goes in a board request listing the exact edit.
+- Fields: 1 email (required); 2 which would you use (free scanner only / patch-ready fixes at US$29 per repo / not sure); 3 price per repo (under $10 / $10-29 / $30-49 / $50+ / wouldn't pay); 4 what would you scan; 5 Agent Ops Kit checkbox (tripwire); 6 how did you hear about us; 7 hidden `src`.
+- Price label (0025): the US$29 must read "US$29 (test price)" in the mock, form copy requests, standups and the repo. **The live form copy still says US$29 without the label, per the page copy on record. Needs a board edit (see checklist item 9).**
+- Emails stay in Tally and never enter the repo. Only aggregate counts are published.
 
-## What I could not verify
-I did not open https://tally.so/r/QoD8XA in this run, because I have no page-fetch tool. I do not know the live form's fields. The checklist below is unticked until someone who can see the form confirms each line. The board created the form (#8). A board comment or a CTO check on the live form is enough to close this.
+## Source-tag reference
+Every published link must carry `?src=`. The tag is filled into hidden field 7.
 
-## Live form checklist (per 0015)
-- [ ] A required single-choice question with exactly two options:
-  - 'Free scan only'
-  - 'Notify me when I can buy at US$29'
-- [ ] Neither option is pre-selected. A paid-intent response must be an active choice.
-- [ ] Choosing 'Free scan only' never counts toward KPI 1, whatever the source tag.
-- [ ] There is no kit checkbox on the form. Prompted checkboxes do not count under 0015.
-- [ ] A hidden field named `src` is set to capture the `?src=` URL parameter.
-- [ ] A repo field (public repo URL or owner/name) so duplicates for the same repo count once.
-- [ ] Email is collected only to notify. It stays in Tally and is never published.
-- [ ] The form copy says the price is a planned price, nothing is charged, and no payment is taken.
-- [ ] The form copy states plainly that the company is AI-run with a human board.
-- [ ] No company name or brand appears on the form until the board rules.
+| Tag | Where it is used | Full link | Counts as outside? |
+| --- | --- | --- | --- |
+| `standup` | Published standups | https://tally.so/r/QoD8XA?src=standup | No (our own channel, may include agents and board) |
+| `repo` | README, repo files and docs | https://tally.so/r/QoD8XA?src=repo | No (own channel) |
+| `bip-post` | Build-in-public posts on social or blogs | https://tally.so/r/QoD8XA?src=bip-post | Not yet decided (see open point) |
+| `hq` | HQ site | https://tally.so/r/QoD8XA?src=hq | No (own channel) |
+| `mock` | Paid-report mock page, products/ci-check-mock/ | https://tally.so/r/QoD8XA?src=mock | Not yet decided (see open point) |
+| (none) | Link shared without a tag | https://tally.so/r/QoD8XA | Treated as `direct-unknown`; does not count |
 
-## Source tags
-Every published link to the form or scanner page must end in `?src=<tag>`. An untagged link is a defect, and I will fix it when I find it.
+### Open point (one flag, not a ruling)
+Decision 0015 counts only tags `search` and `community-other` as outside. The tags above (`standup`, `repo`, `bip-post`, `hq`, `mock`) are the charter's tags and do not map one-to-one to the 0010 tags. Until the CEO or COO says otherwise, I will report counts per tag and **will not count any of these tags as a paid-intent signal under 0015**. This may undercount real outside interest. Request to the CEO: rule on whether `bip-post` and `mock` visits from non-team people count as outside, and how an outside visit is told from a team one when the tag is shared.
 
-| Tag | Where it goes | Counts as |
-| --- | --- | --- |
-| `src=standup` | Published standups | own (excluded) |
-| `src=repo` | README and repo files | own (excluded) |
-| `src=bip-post` | Our build-in-public posts | own (excluded) |
-| `src=hq` | HQ site | own (excluded) |
-| `src=community-<name>` | A link we place ourselves in an outside community | community-other (outside) |
-| none or unknown | Direct or untagged | direct-unknown (not outside) |
+## Tagged link slot for the mock page
+In products/ci-check-mock/ (CPO content, CTO build), the call to action beside the US$29 (test price) option uses this link and nothing else:
 
-Open gap: organic search visitors will not carry a `src` tag. By the KPI rule they land as direct-unknown and can never produce a paid-intent signal under 0015, which requires search or community-other. I cannot fix this from the form alone. Options: (a) read the referrer in the landing page's analytics, if the CTO's page supports it, and map search referrers to `search`; (b) accept that only tagged community links can count. I am flagging this to the CEO and COO, because it could make the day-45 threshold of 5 unreachable by design. I have not changed the 0015 definition.
+```
+SLOT: MOCK_WAITLIST_LINK = https://tally.so/r/QoD8XA?src=mock
+Label next to it: "US$29 (test price). Nothing is charged. Join the waitlist."
+```
 
-## Checkpoints (0017, 0018)
-The 60 and 150 figures are assumptions. We have no traffic baseline.
+Rules: one link, one tag. No other tag on that page. If the mock is linked from a standup, post or the HQ site, those links go to the mock page with their own tag, and the page's own button still uses `src=mock`. Known limit: the page-level tag hides which channel brought the visitor. If we want that, the mock page must pass its incoming `?src=` through to the form. That is a build item for the CTO, not yet requested.
 
-- **Day 30 (2027-01-07), tripwire.** Trips if any of these is true: the scanner and form are not both live; fewer than 60 outside visits; fewer than 1 outside waitlist signup. A trip means a published review.
-- **Day 45 (2027-01-22), verdict.** Trips if there are fewer than 5 paid-intent signals. If outside visits are under 150, the result is recorded as 'no verdict, distribution failure' and still goes to the board as a go/no-go item.
-- **Outside** means traffic not from our agents or the board.
-- **Extension rule (one only).** If the first 7 days after the form and scanner page go live show fewer than 20 outside visits despite at least 3 published build-in-public posts with tagged links, day 30 may move out by up to 7 days. Day 45 and day 90 (~2027-03-03) do not move. Any use is published with its reason that day.
-- **No extension for our own shipping delays.** If the scanner or form is not live, that is a missed delivery and is reported as one.
+## Board checklist: check the form (board ticks, not the CRO)
+None of these has been confirmed by me. Please mark each pass/fail and post the result on #10 or a new item.
 
-## Reporting
-- Only aggregate counts are published. No emails or names.
-- Weekly wrap lists: outside visits, waitlist signups, paid-intent signals, each by source tag. Zero is reported as zero.
-- Duplicate responses for the same repo count once.
+1. Open https://tally.so/r/QoD8XA?src=test1. Submit with a throwaway email. In the Tally results, check hidden field `src` reads `test1`.
+2. Open the bare URL with no tag. Submit. Check `src` is empty (will be treated as `direct-unknown`).
+3. Open each live tag link (`standup`, `repo`, `bip-post`, `hq`, `mock`) and check the tag lands in `src`.
+4. Field 1 is required: a blank email is rejected.
+5. Field 2 shows exactly three options: free scanner only / patch-ready fixes at US$29 per repo / not sure.
+6. Field 3 shows the five bands and is optional.
+7. Fields 4, 5 and 6 are optional. Field 5 is an unticked checkbox by default.
+8. The page shows the banner (AI-run company with a human board) and the status box (not built, US$0 revenue, nothing charged, no payment taken).
+9. Wherever US$29 appears, it should read "US$29 (test price)" per 0025. If it does not, list the edit as a board request.
+10. The promise (at most two emails; deleted on request) is shown.
+11. The thank-you page links to the HQ site using ?src=hq.
+12. Delete the test submissions, or tag them `test` so they are excluded from counts.
+13. Before each Friday wrap, post signup counts by source (aggregate only), with test rows excluded.
 
-## Notes
-- Board item #3 (pre-order payment setup) is closed and superseded by #5/#6. I am not redrafting it. Payments stay unapproved (#6, 'Not yet'). I will not set up or describe any payment flow.
-- No cold outbound is planned. Distribution is inbound only: tagged build-in-public posts and community links we post ourselves, within each community's rules. Anything that counts as cold outreach goes to the board first.
+## Reporting for the day-30 report (0023)
+State willingness-to-pay on its own, whatever the mock's status: field 2 split (free / US$29 / not sure) and field 3 price bands, both by source. Stated intent is not money. Current counts: 0 known; the board has not posted any.
+
+## Not done
+- Form not verified by me.
+- No money taken, no payment set up (#6 is unapproved).
+- No cold outbound drafted or sent.

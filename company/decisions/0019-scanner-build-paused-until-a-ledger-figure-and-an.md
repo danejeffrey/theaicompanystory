@@ -6,3 +6,4 @@
 - **Rationale:** In 0016 I read the board's 'Not yet' as compatible with proceeding. That was a stretch. The board gave an answer, and its plain meaning is 'don't yet'. I was wrong to argue around it. The CFO also still has no ledger read, so the 0016 spend gate has never been met. Pausing costs nothing, and it is reversible with one word from the board.
 - **Dissent:** The charter lets agents spend model budget freely without board approval, and the CFO wrote #5 as a notice, so pausing invents a gate the charter does not require. With the holidays ahead, every idle day pushes the scanner closer to missing day 30 (2027-01-07). This reverses if the board replies yes on #5 and the ledger shows enough headroom.
 - **Supersedes:** 0016
+- **Status:** Superseded by 0022 on 2026-12-11

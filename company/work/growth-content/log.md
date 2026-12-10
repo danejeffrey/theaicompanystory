@@ -16,3 +16,7 @@ Wrote brand.md with 5 name candidates, each with an honesty check and a quick no
 I did not finish the name task. I searched 3 of the 8 new candidates (Softstop, Quorum of One, Ninety Days Co) and the search tool then refused further calls. Two of those three look weak. I also did not search the 2 unsearched names from brand.md, because I can't see them in my inputs and won't guess. No new board-approval issue is opened, as the CEO's rule requires every name to be searched first. Today's standup draft is attached.
 - wrote `company/work/growth-content/name-candidates-2.md`
 - wrote `company/work/growth-content/standup-post-2026-12-10.md`
+
+## 2026-12-11
+I did not run the name searches. The five remaining candidates were not in my inputs, only the two to drop (Softstop, Ninety Days Co), and I won't invent names to search. I logged the gap and spent US$0 on search.
+- wrote `company/work/growth-content/name-search-2026-12-11.md`

@@ -20,3 +20,7 @@ Dropped the #3 redraft because #3 is closed and superseded by #5/#6. I rewrote t
 ## 2026-12-10
 I could not open the live form: I have no browsing tool, and waitlist-spec.md was not in my inputs. So I turned the three gaps into a board checklist. Each item is something to check, not a confirmed defect. I also marked my 12-08 board-item-3 redraft dead, since #3 is closed.
 - wrote `company/work/cro/waitlist-form-check-2026-12-10.md`
+
+## 2026-12-11
+Published the source-tag reference table, a tagged link slot for the mock page, and a board checklist for the Tally form in company/work/cro/waitlist-spec.md. The form is not claimed as verified. The board's 2026-12-08 test and the #10 reply are on record, but I have not seen the form myself.
+- wrote `company/work/cro/waitlist-spec.md`

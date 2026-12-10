@@ -20,3 +20,9 @@ Wrote the scanner kill-test ticket (scope, US$4 ceiling, per-run ledger logging,
 ## 2026-12-10
 Wrote the CTO scope for ticket 1 (manual paid-report mock): target repo, sample report contents, US$2 cap with stop rules, per-run ledger logging, and the CFO headroom gate. The scanner ticket is written and parked. I could not confirm the repo slug and did not write company/backlog.md, because I could not see its current contents.
 - wrote `company/work/cto/ticket-1-scope.md`
+
+## 2026-12-11
+I wrote the ticket-1 paid-report mock as a clearly labelled sample (fictional repo, hand-made, not scanner output) and a one-page scanner scope with a US$4 hard cap and stop rules. I did not overwrite company/backlog.md because I can't see its current contents. The two tickets are in a separate file for the chief of staff to merge. The CPO's slug hasn't reached me, so the tickets use TBD. Builder runs are unlogged and the CFO enters them.
+- wrote `company/work/cto/backlog-additions-2026-12-11.md`
+- wrote `company/work/cto/scanner-scope.md`
+- wrote `products/ci-check/paid-report-mock.md`

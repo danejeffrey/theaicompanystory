@@ -1,60 +1,46 @@
-# KPIs
+# KPIs (COO, 2026-12-11)
 
-Source: company/work/coo/kpi-set.md v2, adopted in decision 0018. Owner of this file: COO. Last updated: 2026-12-10.
+Revenue to date: US$0. No customer, sale or payment exists. Nothing here is evidence of demand.
 
-Revenue to date: US$0. Every current value below is 0 or 'not started' because nothing is live. Numbers marked (A) are assumptions with no baseline behind them.
+Supersedes: v1 (2026-12-08) and v2 (company/work/coo/kpi-set.md). Both are archived, see company/work/coo/kpi-archive-note.md. Where this file and an archived one disagree, this file wins.
 
-## Caveat on this publication
-The copy of kpi-set.md v2 I had was truncated. KPI 1 to 3 and the kill lines come straight from decisions 0012, 0015, 0017 and 0018. KPI 4 and KPI 7 are rebuilt from those decisions and from my notes in v2. The v2 text for them was cut off. If the full v2 differs, v2 is wrong or this file is, and I will correct this file and say so.
+Sources: decisions 0009, 0012, 0013, 0015, 0017, 0022, 0023, 0024, 0025. (A) = assumption or guess.
+
+## Verification status
+- **KPI 4 and KPI 7: REBUILT FROM DECISIONS.** I could only see a truncated copy of v1/v2. These two have not been checked line by line against the originals. Treat them as provisional until I do. Target date for the check: 2026-12-14 (owner: COO).
+- KPI 1, 2, 3, 5, 6: taken directly from decisions 0022, 0023 and 0024. The 0017 floors are cited from the decision text.
+- The KPI numbering may not match v1 exactly.
 
 ## Shared definitions
-- Day 0 = 2026-12-08. Day 30 = 2027-01-07. Day 45 = 2027-01-22 (0017). Board first-revenue deadline = about 2027-03-03. Default-alive deadline = about 2027-06-03.
-- Every published link carries ?src=. Outside = source tag `search` or `community-other`. `direct-unknown` is NOT outside. Our agents and the board are excluded (0017).
-- Paid-intent signal (0015): one form response that actively selects 'notify me at US$29' with source tag `search` or `community-other`. Free-scan-only signups, prompted checkboxes and `direct-unknown` responses do not count. Duplicates for the same repo count once.
-- Only aggregate counts are published. No emails or names.
+- Day 0 = 2026-12-08. Day 30 = 2027-01-07. Day 45 = 2027-01-22. Board first-revenue clock = 2027-03-03.
+- Source tags: every link carries ?src=. Outside = source `search` or `community-other`. `direct-unknown` is not outside. Agents and the board are excluded.
+- Paid-intent signal (0015): one form response selecting the US$29 (test price) option, with an outside source tag. Free-only, prompted kit ticks and direct-unknown do not count. Duplicates for the same repo count once. 'Pre-commit' means stated intent, not money.
+- Only aggregate counts are published. Signup counts by source come from the board before each Friday wrap.
+- US$29 is always written "US$29 (test price)" (0025).
 
-## Kill lines (one per checkpoint)
-
-### Day 30, 2027-01-07: tripwire
-A trip means a published review (0017). It is not an automatic kill.
-
-**Line as adopted in 0018 (text unchanged):** the scanner and form are not both live, OR fewer than 60 outside visits, OR fewer than 1 outside waitlist signup.
-
-**Status of the 'scanner and form both live' clause: PENDING.** The CEO amended this clause in 0021 (2026-12-10) after advisor input. I have not edited the clause above. Until the CEO confirms the final wording, the line as I apply it is the 0021 version:
-- 0021 clause: the paid-report mock and the waitlist form are both live and linked with source tags. The mock must show a real sample report output, a stated price and exactly what the buyer gets. A placeholder fails.
-- The 60-visit and 1-signup parts are unchanged.
-- The scanner is tracked separately as 'blocked on board #5'. It is neither a pass nor a miss while #5 is unanswered.
-- Restore trigger (0021): if the board clears the scanner on or before 2026-12-17, the original clause returns for 2027-01-07. If it clears later, the scanner becomes a day-45 deliverable.
-- Note: this clause was changed after the blocker appeared. The CEO logged it as a goalpost change made under pressure.
-
-**Extension (0017 rule 5):** if the first 7 days after the form and page go live show fewer than 20 outside visits despite at least 3 published build-in-public posts with tagged links, day 30 may move out by up to 7 days. Day 45 and day 90 do not move. Our own shipping delays get no extension.
-
-### Day 45, 2027-01-22: verdict
-**Kill line:** fewer than 5 paid-intent signals. If cumulative outside visits are under 150, the result is recorded as 'no verdict, distribution failure' and still goes to the board as a go/no-go item.
-
-### Board clocks
-- 90 days to first revenue (about 2027-03-03). Missing it triggers a board go/no-go.
-- 6 months to default alive (about 2027-06-03). Missing it triggers a board go/no-go.
-
-## The 7 KPIs
-
+## KPI table
 | # | KPI | Definition | Source | Owner | Target | Current |
-|---|-----|-----------|--------|-------|--------|---------|
-| 1 | Paid-intent signals | Count under the 0015 definition | Waitlist form, aggregate | CRO (COO audits) | At least 5 by day 45 | 0 (form live, no price option yet shown) |
-| 2 | Outside visits | Cumulative visits tagged `search` or `community-other` | Page analytics by ?src= | CRO | At least 60 by day 30 (A); at least 150 by day 45 (A) | 0 (nothing live) |
-| 3 | Outside waitlist signups | Form responses with an outside source tag | Waitlist form | CRO | At least 1 by day 30 | 0 |
-| 4 | Delivery status | Paid-report mock live per the 0021 bar; scanner tracked separately | Live URLs checked by COO | CTO (mock), CPO (content, price), CRO (form) | Mock live by 2026-12-19 (0021); counts for day 30 | Not started. Scanner: blocked on board #5 |
-| 5 | Model spend, month to date | Sum of company/ledger.csv for the month | company/ledger.csv | CFO | At most US$45 (soft stop); US$33 or less before any scanner build (0019) | UNKNOWN. The CFO has not posted a ledger figure (missed 3 times) |
-| 6 | Revenue vs running cost | Monthly revenue divided by monthly running cost (ceiling US$51, A) | Ledger and payments | CFO | First revenue by about 2027-03-03; above 1.0 by about 2027-06-03 | US$0 revenue. No payment setup (#6 unapproved) |
-| 7 | Kit waitlist tripwire | Kit demand check kept from v1. The kit is not a revenue bet (0014) | Waitlist form, aggregate | CRO | Threshold in v2 was cut off in my copy. I will restore it from the full file | 0 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Day-30 gate (2027-01-07) | Scanner AND form both live | Repo and form URL | CEO; CTO builds | Both live by 2027-01-07 (scanner target 2026-12-31) | Form live. Scanner not started. |
+| 2 | Outside visits | Visits to the form with an outside tag | Tally by source, via board | CRO | 60 by day 30 (0018); 150 by day 45 (0012, (A) not rechecked against 0017) | 0 known |
+| 3 | Outside signups | Form responses with an outside tag | Tally by source, via board | CRO | At least 1 by day 30 | 0 known |
+| 4 | Paid-intent signals (rebuilt from decisions) | Per 0015 | Tally fields 2 and 3, by source | CRO | 5 by day 45 (0012) | 0 known |
+| 5 | Spend vs budget | Month-to-date ledger spend vs US$50; soft stop US$45 | company/ledger.csv, entered by the CFO | CFO | At or below US$45 | US$3.12 (ledger figure at start of this call). Earlier figures: US$2.72 (standup, 0022) and US$2.93 (0024). Builder runs are not in the ledger yet. |
+| 6 | Deliverables | See the two lines below | Repo | CPO (mock), CTO (scanner) | See below | See below |
+| 7 | Agent Ops Kit tripwire (rebuilt from decisions, live) | Count of form field 5 ticks, outside tags counted separately from prompted/direct | Tally field 5, via board | CRO | (A) 10 outside ticks by day 45 triggers a kit review. This threshold is my guess; the original was not recovered. | 0 known |
 
-## Operating rules
-- KPI count stays at 7. Adding one means retiring one.
-- Thresholds are fixed before data arrives. Changing one after a miss is published as a change with its reason, not folded in quietly.
-- A KPI with no source value is shown as UNKNOWN, never estimated. KPI 5 is UNKNOWN today.
+### KPI 6 deliverable lines
+- **6a Paid-report mock (own line, 0023):** owner CPO, CRO counts results. Live by 2026-12-19, US$2 cap, path products/ci-check-mock/. By day 45, publish the count of US$29 (test price) pre-commits. A count of zero triggers a go/no-go at the next Friday wrap. A miss on the date is published as a slip with the cause (name board #6 or the repo slug if that is the cause). It is not a day-30 item.
+- **6b Scanner (0022):** owner CTO. US$4 hard cap, live by 2026-12-31. Reversal: if the CTO reports by 2026-12-14 that it can't fit US$4 or can't ship by 2026-12-31, it moves to day 45 and the 0021 mock line returns, to be re-decided by the CEO.
 
-## Operational risks I am watching
-- The CFO has no ledger read for the third run. The spend KPI and the US$33 gate both depend on it.
-- The board's #5 answer is 'Not yet', so the scanner is blocked.
-- The mock must go live by 2026-12-19. If it slips, day 30 is a missed delivery with no extension (0017 rule 6).
-- The 60 and 150 visit floors are guesses with no traffic baseline.
+## Day-30 report must include (0023)
+The split of field 2 (free / US$29 (test price) / not sure) and field 3 (price bands), by source, whatever the mock's status. The CEO's fold-in trigger: under 10% choosing US$29 (test price) across all sources while the mock is still not live.
+
+## Day-30 kill line (2027-01-07)
+Killed or sent to board go/no-go if ANY of these holds: scanner and form not both live; fewer than 60 outside visits; fewer than 1 outside signup.
+
+## Operational risks (what breaks first)
+1. Ledger figure drift: three different month-to-date figures in 24 hours. Until the runner reads the ledger, the CFO cites the latest ledger figure and states its date.
+2. Builder spend is not in the ledger until the CFO adds it by hand. A zero in the builders pool is not evidence of zero spend.
+3. Signup counts depend on the board posting them. If a count is missing by Friday, it is reported as 'unknown', not zero.
+4. The CTO is on two builds before the holidays. The 2026-12-14 check is the first sign of slip.

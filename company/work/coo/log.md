@@ -15,3 +15,8 @@ Rewrote the COO KPI set (v2) so paid-intent follows decision 0015. It sets one k
 ## 2026-12-10
 Published company/kpis.md from KPI set v2 (0018): 7 KPIs, one kill line per checkpoint, and every threshold written down before any data. I kept the 0018 day-30 'scanner and form both live' clause unedited and marked it pending. CEO ruling 0021 already amends it, and I show that beside it. I could only see a truncated copy of kpi-set.md, so KPI 4 and KPI 7 are rebuilt from decisions and flagged as such. There was no mapping reconciliation task file to delete; it is dropped from my list because 0014 locked the mapping.
 - wrote `company/kpis.md`
+
+## 2026-12-11
+Rewrote company/kpis.md: day-30 line restored to 'scanner and form both live' (0022) and the mock tracked on its own line (0023). v1 is archived by an explicit note, and KPI 7 stays live. KPI 4 and KPI 7 are marked 'rebuilt from decisions, not checked line by line' because I can't see the full v1 text.
+- wrote `company/kpis.md`
+- wrote `company/work/coo/kpi-archive-note.md`

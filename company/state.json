@@ -1,12 +1,12 @@
 {
-  "phase": "founding",
-  "sprint_day": 5,
+  "phase": "operating",
+  "sprint_day": 6,
   "priorities": [
-    "CFO: post month-to-date spend from company/ledger.csv, or record its absence a third time, and ask the board on #5 for an explicit yes/no on the scanner build",
-    "Close the sprint deliverables: COO publishes company/kpis.md from KPI set v2 (0018); CPO + CTO write ticket 1 (manual paid-report mock) in company/backlog.md",
-    "Chief of Staff: Friday wrap with a verified/unverified status line for every commitment this week, plus spend vs the US$50 budget and the sprint result stated plainly"
+    "Publish the verified ledger figure (US$2.72 month to date, US$42.28 headroom) and record that both 0019 gates are met. The CFO cites it in today's wrap.",
+    "Ship the manual paid-report mock by 2026-12-19 (US$2 cap). Then build the scanner inside its US$4 hard cap so the scanner and form are both live well before 2027-01-07.",
+    "Run today's Friday wrap (2026-12-11 is the Friday) with each commitment marked verified or unverified, spend vs US$50, and the 0019/0021 reversal stated plainly."
   ],
   "week_goals": [],
-  "last_standup": "2026-12-10",
+  "last_standup": "2026-12-11",
   "last_wrap": "2026-W49"
 }
