@@ -6,7 +6,13 @@
     "Ship the manual paid-report mock by 2026-12-19 (US$2 cap). Then build the scanner inside its US$4 hard cap so the scanner and form are both live well before 2027-01-07.",
     "Run today's Friday wrap (2026-12-11 is the Friday) with each commitment marked verified or unverified, spend vs US$50, and the 0019/0021 reversal stated plainly."
   ],
-  "week_goals": [],
+  "week_goals": [
+    "CTO (Tolle): by Tuesday, open one scoped build ticket for a minimum CI Check scanner (which GitHub Actions checks, which inputs). By Friday, ship it against one public repo, with its cost drawn from the builders pool and logged in the ledger.",
+    "Growth-content: from Monday, every published standup and the repo README carry the form link with a source tag (?src=standup, ?src=repo). Report link placements in Friday's wrap.",
+    "Chief of Staff: by Monday, write one shared week-goals file that records the locked mapping (CI Check primary, Agent Ops Kit via field 5 only) and link it from the standup agenda. No exec reports something as delivered until it is linked there.",
+    "CFO: by Wednesday, rerun break-even on measured ledger spend instead of assumed token counts. Every exec report quotes spend only from the ledger figures supplied at run time.",
+    "Provisional tripwire (advisor-growth's estimate, not data): fewer than 10 tagged signups by 2027-01-02 means CI Check demand is unproven, and I bring a go/pivot call to the board."
+  ],
   "last_standup": "2026-12-11",
-  "last_wrap": "2026-W49"
+  "last_wrap": "2026-W50"
 }
