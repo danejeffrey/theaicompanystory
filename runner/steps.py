@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass, field
 
 from . import board, config, ledger, llm, record
-from .llm import SkipRun, ask, extract_json
+from .llm import SkipRun, as_text, ask, extract_json
 
 EXECS = ["chief-of-staff", "cfo", "coo", "cro", "growth-content", "cpo", "cto"]
 
@@ -78,7 +78,7 @@ today's priorities, open board items, known blockers. Name owners.
     mock = (f"**Agenda {day.date}**\n\n1. {day.phase_line()}\n2. Check yesterday's commitments.\n"
             f"3. Today's work: follow the sprint plan.\n4. Board queue: nothing open.")
     try:
-        day.agenda = ask("chief-of-staff", "prep", prompt, tier="haiku", essential=True, mock=mock)
+        day.agenda = as_text(ask("chief-of-staff", "prep", prompt, tier="haiku", essential=True, mock=mock))
     except SkipRun as e:
         _skip(day, "chief-of-staff", "prep", e)
         day.agenda = f"(agenda skipped: {e})\n\n{day.sprint_plan}"
@@ -193,10 +193,10 @@ def _consult_advisors(day: Day, question: str) -> None:
     context = f"Standup {day.date}.\n\n## Updates\n{_fmt_updates(day.updates)}\n\n## Work so far\n{record.work_digest(800, 6000)}"
     for adv in ("advisor-risk", "advisor-growth"):
         try:
-            day.advice[adv] = ask(adv, "advice", f"{context}\n\n## The CEO asks\n{question}\n\n"
+            day.advice[adv] = as_text(ask(adv, "advice", f"{context}\n\n## The CEO asks\n{question}\n\n"
                                   "Give your view in under 150 words: your position, your reasoning, "
                                   "and what evidence would change your mind.", max_tokens=600,
-                                  mock=f"({adv} view on: {question})")
+                                  mock=f"({adv} view on: {question})"))
         except SkipRun as e:
             _skip(day, adv, "advice", e)
     if not day.advice:
@@ -427,17 +427,19 @@ def run_wrap(force: bool = False) -> None:
     spend_lines = [f"| {role} | {by_agent.get(role, 0):.2f} | {a['monthly_allowance_usd']:.2f} |"
                    for role, a in r["agents"].items()]
     spend_table = "| Agent | Spent MTD (US$) | Allowance (US$) |\n| --- | --- | --- |\n" + "\n".join(spend_lines)
+    board_text = board.summary()
     print(f"wrap {week}: {len(standups)} standups this week")
 
     reports = {}
     for role in EXECS:
         try:
-            reports[role] = ask(role, "wrap-report",
+            reports[role] = as_text(ask(role, "wrap-report",
                                 f"Friday wrap, week {week}. In under 100 words: what you delivered this week, "
                                 f"your KPIs (value vs target, or 'not yet measured'), and one thing you'd change.\n\n"
+                                f"## Board queue (your answers and open items)\n{board_text}\n\n"
                                 f"## This week's standups\n{week_text[:9000]}",
                                 tier="haiku", pool="standup", essential=True, max_tokens=400,
-                                mock=f"{role}: delivered the sprint tasks; KPIs not yet measured.")
+                                mock=f"{role}: delivered the sprint tasks; KPIs not yet measured."))
         except SkipRun as e:
             reports[role] = f"(skipped: {e})"
 
@@ -445,10 +447,10 @@ def run_wrap(force: bool = False) -> None:
     reports_text = "\n\n".join(f"### {k}\n{v}" for k, v in reports.items())
     for adv in ("advisor-risk", "advisor-growth"):
         try:
-            critique[adv] = ask(adv, "wrap-critique",
+            critique[adv] = as_text(ask(adv, "wrap-critique",
                                 f"Critique week {week} in under 150 words from your perspective.\n\n"
                                 f"## Spend\nMTD US${mtd:.2f}, revenue US${revenue:.2f}\n\n## Reports\n{reports_text}",
-                                max_tokens=600, mock=f"({adv} critique of {week})")
+                                max_tokens=600, mock=f"({adv} critique of {week})"))
         except SkipRun as e:
             critique[adv] = f"(skipped: {e})"
 
@@ -458,6 +460,7 @@ def run_wrap(force: bool = False) -> None:
                                    f"Friday wrap, week {week}. {('Founding sprint day ' + str(state.get('sprint_day'))) if state.get('phase') == 'founding' else ''}\n\n"
                                    f"## Spend\n{spend_table}\nRevenue MTD US${revenue:.2f}\n\n## Exec reports\n{reports_text}\n\n"
                                    f"## Advisor critique\n{critique_text}\n\n"
+                                   f"## Board queue (the board's answers, e.g. signup counts, and open items)\n{board_text}\n\n"
                                    'Reply with JSON: {"week_summary": "3-5 sentences, honest", '
                                    '"goals": ["3-5 goals for next week"], '
                                    '"board_proposals": [{"title": "...", "body": "..."}]}',

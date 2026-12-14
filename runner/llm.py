@@ -33,6 +33,12 @@ def shared_context() -> str:
         lines += ["", "# Waitlist",
                   f"- CI Check waitlist form: {r['company']['waitlist_url']} . Every link you publish must add a source tag, "
                   "e.g. ?src=standup, ?src=repo or ?src=bip-post (see company/work/cro/waitlist-spec.md). The HQ site uses ?src=hq."]
+        hq = r["company"].get("hq_url", "")
+        if hq:
+            lines += [f"- The HQ site {hq} already shows a 'Join the waitlist' button on its home page (?src=hq) "
+                      "and on every standup page (?src=standup-page). So the form IS linked from what we publish.",
+                      f"- Static pages in products/<name>/ (e.g. an index.html) are published automatically at "
+                      f"{hq}products/<name>/ after each run. No board action is needed to host them."]
         form = config.COMPANY / "plan" / "waitlist-form.md"
         if form.exists():
             lines += ["", form.read_text().replace("# CI Check waitlist form (live)", "## The live form, exactly as built")]
@@ -200,6 +206,32 @@ def _call_with_retry(**kwargs):
     raise SkipRun("API unavailable after retries")
 
 
+def as_text(reply: str) -> str:
+    """Turn a reply that came back as JSON into readable markdown; leave prose untouched."""
+    s = reply.strip()
+    if not (s.startswith("{") or s.startswith("```")):
+        return reply
+    data = extract_json(s)
+    if not data:
+        return reply
+    for key in ("agenda", "critique", "report", "advice", "view", "text", "summary", "content"):
+        if isinstance(data.get(key), str) and len(data[key]) > 40:
+            return data[key]
+    lines = []
+    for k, v in data.items():
+        if k in ("agent", "role", "week", "date"):
+            continue
+        if isinstance(v, list):
+            lines.append(f"**{k.replace('_', ' ').capitalize()}:**")
+            lines += [f"- {x if isinstance(x, str) else json.dumps(x)}" for x in v]
+        elif isinstance(v, dict):
+            lines.append(f"**{k.replace('_', ' ').capitalize()}:**")
+            lines += [f"- {kk}: {vv}" for kk, vv in v.items()]
+        else:
+            lines.append(f"**{k.replace('_', ' ').capitalize()}:** {v}")
+    return "\n".join(lines) or reply
+
+
 def extract_json(text: str) -> dict:
     """Pull the first JSON object out of a reply. Returns {} if none parses."""
     import re
@@ -216,4 +248,4 @@ def extract_json(text: str) -> dict:
     return {}
 
 
-__all__ = ["ask", "extract_json", "SkipRun", "shared_context"]
+__all__ = ["ask", "as_text", "extract_json", "SkipRun", "shared_context"]

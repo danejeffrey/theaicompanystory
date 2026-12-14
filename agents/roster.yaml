@@ -10,6 +10,9 @@ company:
   # CI Check waitlist (Tally, created by the board 2026-12-08). Always append ?src=<tag>
   # per company/work/cro/waitlist-spec.md, e.g. ?src=standup, ?src=repo, ?src=bip-post.
   waitlist_url: https://tally.so/r/QoD8XA
+  # Public HQ site (GitHub Pages), rebuilt after every run. Anything under products/<name>/
+  # is published at <hq_url>products/<name>/ (e.g. products/ci-check-mock/index.html).
+  hq_url: https://danejeffrey.github.io/theaicompanystory/
   # Server-side web search tool. Check the current tool version string at
   # https://platform.claude.com/docs before enabling.
   web_search:

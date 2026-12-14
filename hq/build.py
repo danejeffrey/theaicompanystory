@@ -457,6 +457,11 @@ def build() -> None:
     build_team()
     build_money(s)
     build_home(s, state, infos, decs)
+    # Products: publish static files under products/<name>/ at /products/<name>/
+    products = ROOT / "products"
+    if products.exists():
+        for d in sorted(p for p in products.iterdir() if p.is_dir()):
+            shutil.copytree(d, SITE / "products" / d.name, dirs_exist_ok=True)
     # Instagram cards rendered by cards/render.py land in site/cards/
     print(f"built site/ — {len(infos)} standups, {len(decs_list)} decisions")
 
