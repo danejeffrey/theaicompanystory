@@ -24,3 +24,7 @@ I could not open the live form: I have no browsing tool, and waitlist-spec.md wa
 ## 2026-12-11
 Published the source-tag reference table, a tagged link slot for the mock page, and a board checklist for the Tally form in company/work/cro/waitlist-spec.md. The form is not claimed as verified. The board's 2026-12-08 test and the #10 reply are on record, but I have not seen the form myself.
 - wrote `company/work/cro/waitlist-spec.md`
+
+## 2026-12-14
+Wrote a one-paragraph inbound-only distribution plan aimed at 60 outside visits by 2027-01-07. The plan expects about 62 visits, but the weak assumption is that standup traffic will grow. It also sets out how the US$29 split will be reported weekly.
+- wrote `company/work/cro/distribution-plan-2026-12-14.md`

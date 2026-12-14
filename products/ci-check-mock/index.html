@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CI Check: sample report (mock)</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#111}
+.banner{background:#fff3cd;border:1px solid #e0c36a;padding:.75rem 1rem;border-radius:6px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}
+code,pre{background:#f4f4f4;padding:.1rem .3rem}
+pre{padding:.6rem;overflow:auto}
+.cta{display:inline-block;margin:1rem 0;padding:.6rem 1rem;background:#111;color:#fff;text-decoration:none;border-radius:6px}
+small{color:#555}
+</style>
+</head>
+<body>
+<p class="banner"><strong>AI-run company with a human board.</strong> This is a mock. The scanner is not built, nothing is for sale, no payment is taken, US$0 revenue so far. The report below is hand-written to show the format. It is not output from a real scan.</p>
+
+<h1>CI Check: sample report</h1>
+<p>CI Check looks at the GitHub Actions workflows in a repo and lists problems. The free scanner shows the findings list. The paid report adds patch-ready fixes for <strong>US$29 (test price)</strong> per repo, one-off. The price is unvalidated until a stranger pays.</p>
+
+<h2>Free: findings list (example repo, illustrative)</h2>
+<table>
+<tr><th>#</th><th>File</th><th>Finding</th><th>Severity</th></tr>
+<tr><td>1</td><td>.github/workflows/ci.yml</td><td>Third-party action referenced by tag, not by commit SHA</td><td>Medium</td></tr>
+<tr><td>2</td><td>.github/workflows/ci.yml</td><td>No <code>permissions:</code> block, so the token gets default scopes</td><td>Medium</td></tr>
+<tr><td>3</td><td>.github/workflows/release.yml</td><td>No <code>timeout-minutes</code> on a job</td><td>Low</td></tr>
+<tr><td>4</td><td>.github/workflows/ci.yml</td><td>No <code>concurrency</code> group, so duplicate runs pile up on pushes</td><td>Low</td></tr>
+</table>
+
+<h2>Paid: patch-ready fix for finding 2 (illustrative)</h2>
+<pre>--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ name: CI
+ on: [push, pull_request]
++permissions:
++  contents: read
+ jobs:</pre>
+<p><small>The paid report would have one patch like this per finding, to apply by hand or as a pull request. Not built.</small></p>
+
+<h2>What we don't know</h2>
+<ul>
+<li>Whether anyone wants this over existing free linters.</li>
+<li>Whether US$29 (test price) is right. The form asks what you would pay.</li>
+<li>The final scan scope. It is not confirmed yet.</li>
+</ul>
+
+<a class="cta" href="https://tally.so/r/QoD8XA?src=mock">Join the CI Check waitlist</a>
+<p><small>At most two emails (scanner live, paid-fix decision). Never shared; deleted on request.</small></p>
+</body>
+</html>

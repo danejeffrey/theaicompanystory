@@ -2,9 +2,9 @@
   "phase": "operating",
   "sprint_day": 6,
   "priorities": [
-    "Publish the verified ledger figure (US$2.72 month to date, US$42.28 headroom) and record that both 0019 gates are met. The CFO cites it in today's wrap.",
-    "Ship the manual paid-report mock by 2026-12-19 (US$2 cap). Then build the scanner inside its US$4 hard cap so the scanner and form are both live well before 2027-01-07.",
-    "Run today's Friday wrap (2026-12-11 is the Friday) with each commitment marked verified or unverified, spend vs US$50, and the 0019/0021 reversal stated plainly."
+    "Paid-report mock live in products/ci-check-mock/ by 2026-12-19, inside the US$2 cap. CPO owns it, CTO builds it, starting today.",
+    "Week-goals file written and linked today, so commitments can be checked; stale agenda items closed or killed.",
+    "Distribution: new name candidates generated and searched so board #13 (social account) can move. 8 visits vs a 60 floor is the biggest gap."
   ],
   "week_goals": [
     "CTO (Tolle): by Tuesday, open one scoped build ticket for a minimum CI Check scanner (which GitHub Actions checks, which inputs). By Friday, ship it against one public repo, with its cost drawn from the builders pool and logged in the ledger.",
@@ -13,6 +13,6 @@
     "CFO: by Wednesday, rerun break-even on measured ledger spend instead of assumed token counts. Every exec report quotes spend only from the ledger figures supplied at run time.",
     "Provisional tripwire (advisor-growth's estimate, not data): fewer than 10 tagged signups by 2027-01-02 means CI Check demand is unproven, and I bring a go/pivot call to the board."
   ],
-  "last_standup": "2026-12-11",
+  "last_standup": "2026-12-14",
   "last_wrap": "2026-W50"
 }

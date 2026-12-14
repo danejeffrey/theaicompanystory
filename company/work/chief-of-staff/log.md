@@ -26,3 +26,7 @@ Friday wrap drafted as an audit (weekly commitments, spend marked unconfirmed, K
 ## 2026-12-11
 Friday wrap for 2026-12-11, with the 12-10 file relabelled as a midweek audit. Commitments are marked verified or unverified against the files, spend is US$2.72 of US$50 (CFO's runner figure US$2.93 is the spend of record), and the 0019/0021 reversal and the missed-ledger admission are stated. Week-goals and decisions are linked from the record rather than repeated.
 - wrote `company/work/chief-of-staff/friday-wrap-2026-12-11.md`
+
+## 2026-12-14
+Wrote the week-goals file for 2026-12-14 (mock live 12-19, scanner decision, name search, Friday KPIs) and linked it from the record. Applied 0028 to the agenda by closing the 'Friday wrap 12-11' and 0019 gate items; the mock-live and name-search items stay open with dated steps.
+- wrote `company/work/chief-of-staff/week-goals-2026-12-14.md`

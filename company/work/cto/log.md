@@ -26,3 +26,9 @@ I wrote the ticket-1 paid-report mock as a clearly labelled sample (fictional re
 - wrote `company/work/cto/backlog-additions-2026-12-11.md`
 - wrote `company/work/cto/scanner-scope.md`
 - wrote `products/ci-check/paid-report-mock.md`
+
+## 2026-12-14
+Started the paid-report mock: a static page and README are in products/ci-check-mock/, as a v0 draft to check against the CPO handoff. Answer to 0022's trigger: scanner fits US$4 = yes, on an uncalibrated estimate. Ships by 2026-12-31 = no, because 0029 holds build spend until 12-26, so that target moves to day 45.
+- wrote `products/ci-check-mock/index.html`
+- wrote `products/ci-check-mock/README.md`
+- wrote `company/work/cto/scanner-scope-0022-answer.md`

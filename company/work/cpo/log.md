@@ -25,3 +25,7 @@ Wrote the first product brief and ticket 1 (manual paid-report mock: sample cont
 Gave the CTO a repo path for ticket 1 (products/ci-check-mock/, inside the existing repo, so no new account is needed). Signed off the mock contents and the US$29 price, labelled everywhere as an unvalidated test price. Drafted the scanner's free scope for the CTO, built around waste and cost findings rather than rules that existing linters already cover.
 - wrote `company/work/cpo/ticket1-handoff-2026-12-11.md`
 - wrote `company/work/cpo/scanner-free-scope-draft.md`
+
+## 2026-12-14
+The CTO's first mock draft was not in my inputs, so I could not review it. I confirmed nothing and wrote the exact checklist I will apply by 2026-12-16 for the 'US$29 (test price)' label, the fictional-sample label and the other must-haves. The paid-tier boundary draft stays on hold until the advisors answer today's contested question.
+- wrote `company/work/cpo/ticket1-review-2026-12-14.md`

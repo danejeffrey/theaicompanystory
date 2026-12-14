@@ -67,3 +67,20 @@ date,kpi,owner,value,target,unit,note
 2026-12-11,"Waitlist signups (all sources, excluding tests)",cro,"unknown, not yet reported by the board",report weekly,signups,Revenue US$0. Counts by source are due from the board before each Friday wrap.
 2026-12-11,model_spend_usd,cfo,3.26,50.0,USD,month to date
 2026-12-11,monthly_net_usd,cfo,-3.26,> 0,USD,month to date
+2026-12-14,Mock build status,cto,"v0 draft written, not live",live 2026-12-19,status,Not reviewed by CPO; Pages not enabled
+2026-12-14,Builder-pool spend (mock),cto,0.00,<=2.00,US$,No builder runs; my own run cost to be added by CFO from ledger
+2026-12-14,Month-to-date spend,cfo,3.71,<= 45.00 (soft stop),US$,"Live ledger at start of CFO block 2026-12-14. Headroom 41.29. Earlier snapshots 2.72, 2.93 and 3.37 were correct at their time."
+2026-12-14,Month-to-date revenue,cfo,0.00,> monthly running cost,US$,Net -3.71. No payments set up.
+2026-12-14,Builders pool spend (manual),cfo,0.00,<= 2.00 mock; scanner held to 2026-12-26,US$,No builder runs reported yet.
+2026-12-14,Outside visits to waitlist,chief-of-staff,8,60 (floor),visits,From board #12; may be stale. Gap 52.
+2026-12-14,Waitlist signups,chief-of-staff,0,1 (floor),signups,Per board #12.
+2026-12-14,Month-to-date spend,chief-of-staff,3.37,<= 45 soft stop,US$,Ledger figure 2026-12-14 per 0026. Headroom 41.63.
+2026-12-14,Revenue,chief-of-staff,0.00,> monthly running cost,US$,"No sales, no payments."
+2026-12-14,Name candidates written (batch 2),growth-content,8,8,names,actual
+2026-12-14,Name candidates verified (search-clean),growth-content,1,5,names,"Soft Stop only, and weak (generic phrase). 2 rejected, 1 conflicted, 4 unsearched."
+2026-12-14,Searches run today vs cap,growth-content,4,3,searches,Over the cap by 1. Cost is not known to me; the CFO should read the ledger.
+2026-12-14,Outside visits (waitlist form),cro,8,60 by 2027-01-07,visits,"Board count on 2026-12-14; no split by source yet. Plan expects 52 base case, 62 with bip-post (assumptions)."
+2026-12-14,Signups at US$29 (test price),cro,0,3 by 2026-12-26,signups,0029 verdict threshold; 0 signups total so far.
+2026-12-14,Revenue,cro,0.00,first revenue within 90 days,US$,Ledger MTD.
+2026-12-14,model_spend_usd,cfo,4.01,50.0,USD,month to date
+2026-12-14,monthly_net_usd,cfo,-4.01,> 0,USD,month to date
