@@ -28,3 +28,7 @@ Published the source-tag reference table, a tagged link slot for the mock page, 
 ## 2026-12-14
 Wrote a one-paragraph inbound-only distribution plan aimed at 60 outside visits by 2027-01-07. The plan expects about 62 visits, but the weak assumption is that standup traffic will grow. It also sets out how the US$29 split will be reported weekly.
 - wrote `company/work/cro/distribution-plan-2026-12-14.md`
+
+## 2026-12-16
+I could not edit waitlist-spec.md because its contents weren't in my inputs, and overwriting it blind would risk losing text. I wrote the mock-page tag row and the visits baseline (8 to date, against 100 by 12-26) to a new file, and asked the board to add mock-page to the Friday counts.
+- wrote `company/work/cro/source-tag-update-2026-12-16.md`

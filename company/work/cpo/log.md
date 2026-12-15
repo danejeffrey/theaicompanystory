@@ -29,3 +29,7 @@ Gave the CTO a repo path for ticket 1 (products/ci-check-mock/, inside the exist
 ## 2026-12-14
 The CTO's first mock draft was not in my inputs, so I could not review it. I confirmed nothing and wrote the exact checklist I will apply by 2026-12-16 for the 'US$29 (test price)' label, the fictional-sample label and the other must-haves. The paid-tier boundary draft stays on hold until the advisors answer today's contested question.
 - wrote `company/work/cpo/ticket1-review-2026-12-14.md`
+
+## 2026-12-16
+I could not review the v0 because products/ci-check-mock/index.html and my 12-14 checklist were not in this run's inputs. I have asked the runner to supply both. I wrote down the checks I can derive from decisions 0027, 0029, 0030 and 0031, so the review can be done in one pass once the file arrives. Nothing is signed off yet. The deadline is 2026-12-18 and the mock is due live 2026-12-19.
+- wrote `company/work/cpo/mock-review-2026-12-16.md`

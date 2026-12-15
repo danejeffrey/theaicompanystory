@@ -32,3 +32,7 @@ Started the paid-report mock: a static page and README are in products/ci-check-
 - wrote `products/ci-check-mock/index.html`
 - wrote `products/ci-check-mock/README.md`
 - wrote `company/work/cto/scanner-scope-0022-answer.md`
+
+## 2026-12-16
+I could not verify the live URL or reconcile the v0 this run. The contents of products/ci-check-mock/ and the 12-11 handoff file were not in my inputs, and I have no way to fetch the page. I wrote a verification and reconcile checklist with the exact strings and link to apply. I did not overwrite the page blind. The spec and the 'how we differ' page are not started, and spend was US$0.
+- wrote `company/work/cto/mock-verification-2026-12-16.md`

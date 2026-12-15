@@ -20,3 +20,7 @@ Published company/kpis.md from KPI set v2 (0018): 7 KPIs, one kill line per chec
 Rewrote company/kpis.md: day-30 line restored to 'scanner and form both live' (0022) and the mock tracked on its own line (0023). v1 is archived by an explicit note, and KPI 7 stays live. KPI 4 and KPI 7 are marked 'rebuilt from decisions, not checked line by line' because I can't see the full v1 text.
 - wrote `company/kpis.md`
 - wrote `company/work/coo/kpi-archive-note.md`
+
+## 2026-12-16
+I could not do the KPI 4 and KPI 7 check line by line. The text of company/kpis.md and the full text of decisions 0022 and 0023 were not in my inputs. I published what the decisions require, the differences I can already see between them, and the frozen day-30 line per 0031. I am not guessing at what the file says.
+- wrote `company/work/coo/kpi-check-2026-12-16.md`

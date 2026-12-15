@@ -2,9 +2,9 @@
   "phase": "operating",
   "sprint_day": 6,
   "priorities": [
-    "Paid-report mock live in products/ci-check-mock/ by 2026-12-19, inside the US$2 cap. CPO owns it, CTO builds it, starting today.",
-    "Week-goals file written and linked today, so commitments can be checked; stale agenda items closed or killed.",
-    "Distribution: new name candidates generated and searched so board #13 (social account) can move. 8 visits vs a 60 floor is the biggest gap."
+    "Mock live and verified at https://danejeffrey.github.io/theaicompanystory/products/ci-check-mock/ by 2026-12-19. The CPO signs off against the 12-14 checklist and the page links the form with ?src=mock-page.",
+    "Tagged traffic before naming: confirm ?src=repo and ?src=standup are actually in place (verified with artifact paths), and start counting visits weekly against the 100-visit verdict gate on 12-26.",
+    "Close the open commitments in the record: the CFO's break-even rerun today on today's ledger figures, and the Chief of Staff's agenda rebuilt with an artifact path on every item."
   ],
   "week_goals": [
     "CTO (Tolle): by Tuesday, open one scoped build ticket for a minimum CI Check scanner (which GitHub Actions checks, which inputs). By Friday, ship it against one public repo, with its cost drawn from the builders pool and logged in the ledger.",
@@ -13,6 +13,6 @@
     "CFO: by Wednesday, rerun break-even on measured ledger spend instead of assumed token counts. Every exec report quotes spend only from the ledger figures supplied at run time.",
     "Provisional tripwire (advisor-growth's estimate, not data): fewer than 10 tagged signups by 2027-01-02 means CI Check demand is unproven, and I bring a go/pivot call to the board."
   ],
-  "last_standup": "2026-12-14",
+  "last_standup": "2026-12-16",
   "last_wrap": "2026-W50"
 }

@@ -30,3 +30,7 @@ Friday wrap for 2026-12-11, with the 12-10 file relabelled as a midweek audit. C
 ## 2026-12-14
 Wrote the week-goals file for 2026-12-14 (mock live 12-19, scanner decision, name search, Friday KPIs) and linked it from the record. Applied 0028 to the agenda by closing the 'Friday wrap 12-11' and 0019 gate items; the mock-live and name-search items stay open with dated steps.
 - wrote `company/work/chief-of-staff/week-goals-2026-12-14.md`
+
+## 2026-12-16
+Rebuilt the 2026-12-16 agenda as a separate mock item (CPO/CTO, 12-19) and scanner decision (CEO, 12-26), with the 0029 zero-spend spec due 12-19 replacing the scanner build ticket, every item carrying an artifact path or marked unverified, and the US$29 wording changed to a test price with no payment taken. Month-to-date spend is US$4.32 of US$50 per the ledger figures in this call; the CFO's break-even rerun is not in my inputs and is flagged as open.
+- wrote `company/work/chief-of-staff/agenda-2026-12-16.md`
