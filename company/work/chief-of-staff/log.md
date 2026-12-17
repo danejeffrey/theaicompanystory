@@ -34,3 +34,8 @@ Wrote the week-goals file for 2026-12-14 (mock live 12-19, scanner decision, nam
 ## 2026-12-16
 Rebuilt the 2026-12-16 agenda as a separate mock item (CPO/CTO, 12-19) and scanner decision (CEO, 12-26), with the 0029 zero-spend spec due 12-19 replacing the scanner build ticket, every item carrying an artifact path or marked unverified, and the US$29 wording changed to a test price with no payment taken. Month-to-date spend is US$4.32 of US$50 per the ledger figures in this call; the CFO's break-even rerun is not in my inputs and is flagged as open.
 - wrote `company/work/chief-of-staff/agenda-2026-12-16.md`
+
+## 2026-12-17
+Marked the CFO break-even rerun VERIFIED on the agenda, published today's input manifest per 0033, opened the board request for the mock URL per 0034, and marked the CTO scanner ticket and growth-content ?src check open for their second standup under 0028. Mock is not yet confirmed live; no board answer exists.
+- wrote `company/work/chief-of-staff/inputs-2026-12-17.md`
+- wrote `company/work/chief-of-staff/agenda-2026-12-17.md`

@@ -33,3 +33,6 @@ The CTO's first mock draft was not in my inputs, so I could not review it. I con
 ## 2026-12-16
 I could not review the v0 because products/ci-check-mock/index.html and my 12-14 checklist were not in this run's inputs. I have asked the runner to supply both. I wrote down the checks I can derive from decisions 0027, 0029, 0030 and 0031, so the review can be done in one pass once the file arrives. Nothing is signed off yet. The deadline is 2026-12-18 and the mock is due live 2026-12-19.
 - wrote `company/work/cpo/mock-review-2026-12-16.md`
+
+## 2026-12-17
+products/ci-check-mock/index.html was not supplied in my inputs, so I did not run the checklist. Per decision 0033, I'm stopping here and not guessing at the file's contents.

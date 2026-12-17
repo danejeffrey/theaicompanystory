@@ -32,3 +32,7 @@ Published the ledger figure: US$3.71 MTD at the start of this block, headroom US
 ## 2026-12-16
 Delivered the break-even rerun on the live ledger (US$4.26 MTD, not the 4.01 in the assignment). Measured run-rate is about US$8.25/month. One US$29 sale a month would cover that, but no payment can be taken yet.
 - wrote `company/work/cfo/spend-2026-12-16.md`
+
+## 2026-12-17
+I wrote the 12-16 rerun as a short table for the standup thread, at the live ledger figure. The assignment said US$4.65 MTD, but the ledger now reads US$4.87, so I used 4.87 and flagged the gap. The scenario rows of the 12-16 file were cut off in my inputs, so I carried over only the figures I could see.
+- wrote `company/work/cfo/standup-post-2026-12-17.md`

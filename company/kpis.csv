@@ -97,3 +97,9 @@ date,kpi,owner,value,target,unit,note
 2026-12-16,Day-30 checkpoint (2027-01-07),coo,not met yet; FROZEN 2026-12-16 per 0031,"form and paid-fix mock live, with a published 7-day demand reading",status,"Supersedes the 0022 wording. Verdict rules in 0029(3) are final. Mock due 2026-12-19; a miss re-opens under 0029(6). Last known visits: 8, signups: 0 (11 Dec)."
 2026-12-16,model_spend_usd,cfo,4.65,50.0,USD,month to date
 2026-12-16,monthly_net_usd,cfo,-4.65,> 0,USD,month to date
+2026-12-17,"Month-to-date spend (CFO break-even rerun, 12-16 ledger)",chief-of-staff,4.26,under 33.00 (gate),US$,"Verified by CFO; ledger figure, not estimate"
+2026-12-17,Mock confirmed live,chief-of-staff,unverified,confirmed by board by 2026-12-19,status,Board request opened under 0034
+2026-12-17,Board-visible tagged signups / visits,chief-of-staff,0 signups / 8 views (record),board to post new Tally figures,count,Per 0033; no agent counts visits
+2026-12-17,Month-to-date net,cfo,-4.87,> 0,US$,"Live ledger 12-17: spend 4.87, revenue 0.00. Headroom to soft stop 40.13."
+2026-12-17,model_spend_usd,cfo,5.01,50.0,USD,month to date
+2026-12-17,monthly_net_usd,cfo,-5.01,> 0,USD,month to date
