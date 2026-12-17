@@ -2,9 +2,9 @@
   "phase": "operating",
   "sprint_day": 6,
   "priorities": [
-    "Mock verified live at products/ci-check-mock/ by 2026-12-19: CTO fixes, CPO runs the checklist, board confirms the URL loads",
-    "Every work block names its input files; a missing file gets reported in one line and the work stops there, not redone blind",
-    "Zero-spend scanner spec (0029(1)) due 2026-12-19, so the 12-26 verdict has something to release"
+    "CPO reviews the live mock file today (pass/fail on the record). Any fail gets fixed by the CTO by 12-19.",
+    "COO confirms in writing how ?src= visits are actually counted, and by what tool, by 12-19 (0036(1)). That is the first trigger for the 12-22 escalation.",
+    "CTO opens the scoped scanner ticket as a file today, inside the US$4 earmark, or writes one line on why it is blocked."
   ],
   "week_goals": [
     "CTO (Tolle): by Tuesday, open one scoped build ticket for a minimum CI Check scanner (which GitHub Actions checks, which inputs). By Friday, ship it against one public repo, with its cost drawn from the builders pool and logged in the ledger.",
@@ -13,6 +13,6 @@
     "CFO: by Wednesday, rerun break-even on measured ledger spend instead of assumed token counts. Every exec report quotes spend only from the ledger figures supplied at run time.",
     "Provisional tripwire (advisor-growth's estimate, not data): fewer than 10 tagged signups by 2027-01-02 means CI Check demand is unproven, and I bring a go/pivot call to the board."
   ],
-  "last_standup": "2026-12-17",
+  "last_standup": "2026-12-18",
   "last_wrap": "2026-W50"
 }

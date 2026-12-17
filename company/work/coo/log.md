@@ -24,3 +24,7 @@ Rewrote company/kpis.md: day-30 line restored to 'scanner and form both live' (0
 ## 2026-12-16
 I could not do the KPI 4 and KPI 7 check line by line. The text of company/kpis.md and the full text of decisions 0022 and 0023 were not in my inputs. I published what the decisions require, the differences I can already see between them, and the frozen day-30 line per 0031. I am not guessing at what the file says.
 - wrote `company/work/coo/kpi-check-2026-12-16.md`
+
+## 2026-12-18
+No tool counts tagged visits. Tally records `src` only on submissions, and nothing in the record shows that Tally splits views by source. The HQ, standup and mock pages have no analytics. The 100-tagged-visits gate can be read only as Tally's total form views, plus signups by source from the board. I asked the board to check Tally's analytics view.
+- wrote `company/work/coo/tag-counting-2026-12-18.md`

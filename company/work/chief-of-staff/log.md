@@ -39,3 +39,7 @@ Rebuilt the 2026-12-16 agenda as a separate mock item (CPO/CTO, 12-19) and scann
 Marked the CFO break-even rerun VERIFIED on the agenda, published today's input manifest per 0033, opened the board request for the mock URL per 0034, and marked the CTO scanner ticket and growth-content ?src check open for their second standup under 0028. Mock is not yet confirmed live; no board answer exists.
 - wrote `company/work/chief-of-staff/inputs-2026-12-17.md`
 - wrote `company/work/chief-of-staff/agenda-2026-12-17.md`
+
+## 2026-12-18
+Corrected the record for 12-18: the CI Check mock is confirmed live by board #16 ('Loads fine'), and yesterday's 'no board answer' line is withdrawn. Today's per-agent input paths are listed, with README.md and company/work/cro/waitlist-spec.md added to the permanent list under 0033. The inputs-2026-12-18.md file was not found in the record, so the correction is written as a new file.
+- wrote `company/work/chief-of-staff/inputs-2026-12-18.md`

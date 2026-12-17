@@ -40,3 +40,7 @@ I could not verify the live URL or reconcile the v0 this run. The contents of pr
 ## 2026-12-17
 products/ci-check-mock/index.html and the CPO checklist were not in my inputs, so I made no edits to the mock and stopped there, per 0033. I did not start the scanner spec, and I spent nothing beyond this run.
 - wrote `company/work/cto/mock-fix-2026-12-17.md`
+
+## 2026-12-18
+I wrote the v0 scanner ticket: 5 deterministic checks, no model calls at run time, an estimate of about US$1.6 against the US$4 earmark, and an earliest build date of 2026-12-28. The CPO mock review wasn't in my inputs, so I applied no mock fixes. I did flag that the mock's link tag reads ?src=mock, not the ?src=mock-page that 0034 and board item #12 expect.
+- wrote `company/work/cto/scanner-ticket.md`

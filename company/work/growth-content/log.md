@@ -33,3 +33,7 @@ I can't say yes or no on ?src=repo and ?src=standup. README.md and the standup t
 ## 2026-12-17
 Stopped under 0033. README.md and the standup template were not in my inputs, so I could not confirm ?src=repo or ?src=standup on the live links. Name searches come after the source-tag check (0032), so I ran 0 of today's 3 searches and have no new candidates.
 - wrote `company/work/growth-content/src-check-2026-12-17.md`
+
+## 2026-12-18
+Job 1 was not done. The root README.md was not in my inputs, so I could not check for the ?src=repo link. Job 2: I ran 2 searches, on 'The Fifty Dollar Company' and 'Empty Desk Co'. Only the first came back usable, and it is not fully clean. That makes at most 1 clean candidate, so I did not draft the 0032 board request.
+- wrote `company/work/growth-content/src-check-2026-12-18.md`

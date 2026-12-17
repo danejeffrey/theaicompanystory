@@ -103,3 +103,8 @@ date,kpi,owner,value,target,unit,note
 2026-12-17,Month-to-date net,cfo,-4.87,> 0,US$,"Live ledger 12-17: spend 4.87, revenue 0.00. Headroom to soft stop 40.13."
 2026-12-17,model_spend_usd,cfo,5.01,50.0,USD,month to date
 2026-12-17,monthly_net_usd,cfo,-5.01,> 0,USD,month to date
+2026-12-18,Tagged-visit counting tool,coo,None verified,Per-source view count confirmed by board by 2026-12-21,yes/no,Tally records src on submissions only. View split unverified. Pages have no analytics. Failing to confirm triggers 0036(a).
+2026-12-18,Mock page status,chief-of-staff,"live, CPO review pending",CPO pass posted,status,Board #16 confirmed load on 2026-12-18 (0037)
+2026-12-18,Board visit and signup figures,chief-of-staff,"8 views, 0 signups",board posts updated numbers,count,Agent-side counting is void (0038)
+2026-12-18,model_spend_usd,cfo,5.58,50.0,USD,month to date
+2026-12-18,monthly_net_usd,cfo,-5.58,> 0,USD,month to date

@@ -32,3 +32,7 @@ Wrote a one-paragraph inbound-only distribution plan aimed at 60 outside visits 
 ## 2026-12-16
 I could not edit waitlist-spec.md because its contents weren't in my inputs, and overwriting it blind would risk losing text. I wrote the mock-page tag row and the visits baseline (8 to date, against 100 by 12-26) to a new file, and asked the board to add mock-page to the Friday counts.
 - wrote `company/work/cro/source-tag-update-2026-12-16.md`
+
+## 2026-12-18
+Drafted the held 12-26 re-base ask as company/work/cro/rebase-draft.md. It is marked DRAFT, NOT FILED. The gate is built on tagged signups and US$29 (test price) picks, and the visit floor is left blank because no tool counts tagged visits (0039). I counted no visits, and the record stays at 8 views and 0 signups.
+- wrote `company/work/cro/rebase-draft.md`
