@@ -130,7 +130,9 @@ CEO_SCHEMA = """Reply with JSON:
 "supersedes" lists the numbers of earlier decisions this one replaces (e.g. [8]). If two standing decisions
 conflict, issue one that supersedes the wrong one. Never leave contradictory decisions standing.
 Roles you can assign: chief-of-staff, cfo, coo, cro, growth-content, cpo, cto.
-Only assign work that moves the company forward today; leaving a role unassigned saves budget."""
+Only assign work that moves the company forward today; leaving a role unassigned saves budget.
+Name the exact file paths each agent needs inside its assignment text (e.g. products/ci-check-mock/index.html):
+the runner gives the agent the full text of every path you name, up to 6 files."""
 
 
 def _fmt_updates(updates: dict) -> str:
@@ -260,8 +262,14 @@ def work(day: Day) -> None:
 ## Recent decisions (these define the options and rules you work to)
 {record.recent_decisions(6)}
 
-## Current work across the company
+## Current work across the company (summaries, truncated)
 {digest}
+
+## Files named in your assignment (full text)
+{record.named_files(task) or '(no files named; if you need one, list its exact path from the index below in your summary, and the CEO will name it tomorrow)'}
+
+## Every file in the record (name the exact path to get its full text in a future assignment)
+{record.file_index()}
 
 ## Board queue (open and recent items)
 {day.board}

@@ -75,10 +75,59 @@ def sprint_day_plan(day: int) -> str:
     return (marker + section.split("\n## ", 1)[0]).strip()
 
 
+TEXT_SUFFIXES = {".md", ".html", ".csv", ".json", ".txt", ".yml", ".yaml", ".css", ".js", ".py"}
+PATH_RE = None
+
+
+def file_index() -> str:
+    """Every readable file in the record, so agents can name exactly what they need."""
+    roots = [config.COMPANY / "work", config.COMPANY / "plan", config.COMPANY / "decisions",
+             config.ROOT / "products", config.AGENTS]
+    lines = []
+    for root in roots:
+        for p in sorted(root.rglob("*")):
+            if p.is_file() and p.suffix in TEXT_SUFFIXES and p.name != "log.md":
+                lines.append(f"- {p.relative_to(config.ROOT).as_posix()} ({p.stat().st_size // 1000 or 1} KB)")
+    standups = sorted((config.COMPANY / "standups").glob("*.md"))[-5:]
+    lines += [f"- {p.relative_to(config.ROOT).as_posix()}" for p in standups]
+    lines += ["- company/kpis.md", "- company/backlog.md", "- charter.md"]
+    return "\n".join(lines)
+
+
+def named_files(text: str, max_files: int = 6, max_chars_each: int = 8000, max_total: int = 24000) -> str:
+    """Full text of record files named in `text` (e.g. an assignment), so 'it wasn't in my inputs' can't happen."""
+    import re
+    global PATH_RE
+    PATH_RE = PATH_RE or re.compile(r"(?:company|products|agents)/[\w./-]+\.\w+|charter\.md")
+    seen, out, total = [], [], 0
+    for m in PATH_RE.findall(text or ""):
+        rel = m.rstrip(".,;:)")
+        if rel in seen or ".." in rel:
+            continue
+        seen.append(rel)
+        p = config.ROOT / rel
+        if not p.is_file() or rel.endswith("ledger.csv"):
+            out.append(f"### {rel}\n(not found in the record)")
+            continue
+        body = p.read_text(errors="replace")
+        if len(body) > max_chars_each:
+            body = body[:max_chars_each] + "\n…(truncated)"
+        if total + len(body) > max_total:
+            out.append(f"### {rel}\n(skipped: input limit reached; name fewer files)")
+            continue
+        out.append(f"### {rel}\n{body}")
+        total += len(body)
+        if len(seen) >= max_files:
+            break
+    return "\n\n".join(out)
+
+
 def work_digest(max_chars_each: int = 1500, max_total: int = 14000) -> str:
     """Everyone's current work products, truncated — so agents can build on each other."""
     out, total = [], 0
-    for p in sorted((config.COMPANY / "work").glob("*/*.md")):
+    files = (sorted((config.COMPANY / "work").glob("*/*.md")) + sorted((config.COMPANY / "plan").glob("*.md"))
+             + sorted(p for p in (config.ROOT / "products").rglob("*.md") if p.name != "README.md" or p.parent.name != "products"))
+    for p in files:
         if p.name == "log.md":
             continue
         rel = p.relative_to(config.ROOT).as_posix()
