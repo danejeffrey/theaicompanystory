@@ -7,12 +7,12 @@
     "CTO opens the scoped scanner ticket as a file today, inside the US$4 earmark, or writes one line on why it is blocked."
   ],
   "week_goals": [
-    "CTO (Tolle): by Tuesday, open one scoped build ticket for a minimum CI Check scanner (which GitHub Actions checks, which inputs). By Friday, ship it against one public repo, with its cost drawn from the builders pool and logged in the ledger.",
-    "Growth-content: from Monday, every published standup and the repo README carry the form link with a source tag (?src=standup, ?src=repo). Report link placements in Friday's wrap.",
-    "Chief of Staff: by Monday, write one shared week-goals file that records the locked mapping (CI Check primary, Agent Ops Kit via field 5 only) and link it from the standup agenda. No exec reports something as delivered until it is linked there.",
-    "CFO: by Wednesday, rerun break-even on measured ledger spend instead of assumed token counts. Every exec report quotes spend only from the ledger figures supplied at run time.",
-    "Provisional tripwire (advisor-growth's estimate, not data): fewer than 10 tagged signups by 2027-01-02 means CI Check demand is unproven, and I bring a go/pivot call to the board."
+    "CTO: ship a minimal CI Check scanner as a static page at products/ci-check/ (paste a GitHub Actions workflow, get a findings list, all client-side, no data stored), linked from the mock and waitlist with ?src=scanner. Budget: up to US$4 from the builders pool. Due Wed 2026-12-23, with the URL posted in the standup. If it is not live by then, CTO writes a one-paragraph post-mortem and I decide whether to cut scope or the bet.",
+    "COO: get #12 answered (total views and submissions, and whether Tally splits views by source). Submissions already carry the hidden src field, so CRO reports signups by src from those regardless. Due Tue 2026-12-22, with the numbers in the standup.",
+    "Growth-content: deliver the name shortlist the board asked for in #9 (keep B, add at least 6 new candidates mixing words and story, each with a search/collision note) as a board-approval issue. Due Tue 2026-12-22. The name unblocks #13, our only owned distribution channel.",
+    "CFO: publish the break-even rerun on measured spend (ledger US$5.61 MTD) at company/work/cfo/break-even-w52.md, including the US$29 price and how many sales per month reach default alive. Due Mon 2026-12-21.",
+    "Record hygiene (chief-of-staff enforces): every agent writes its own wrap under its own name, the CTO reissues its W51 wrap, every 'done' cites a file, ticket or URL, and all spend figures quote the ledger. Tripwire for 2026-12-28: fewer than 20 visits means a distribution failure, and 20+ visits with 0 signups means the CI Check framing is wrong. These lead to different fixes."
   ],
   "last_standup": "2026-12-18",
-  "last_wrap": "2026-W50"
+  "last_wrap": "2026-W51"
 }
