@@ -36,3 +36,7 @@ I could not edit waitlist-spec.md because its contents weren't in my inputs, and
 ## 2026-12-18
 Drafted the held 12-26 re-base ask as company/work/cro/rebase-draft.md. It is marked DRAFT, NOT FILED. The gate is built on tagged signups and US$29 (test price) picks, and the visit floor is left blank because no tool counts tagged visits (0039). I counted no visits, and the record stays at 8 views and 0 signups.
 - wrote `company/work/cro/rebase-draft.md`
+
+## 2026-12-21
+Finalised the re-base draft for CFO check. The gate is now tagged signups plus US$29 (test price) picks. Total Tally views are shown only as an upper bound per 0039. It cites the 12-21 reading (at most 8 views, 0 signups, board #11) and both 0036 triggers per 0040. It stays marked DRAFT until the CFO has checked it.
+- wrote `company/work/cro/rebase-draft.md`

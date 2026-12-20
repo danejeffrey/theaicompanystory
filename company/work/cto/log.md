@@ -44,3 +44,9 @@ products/ci-check-mock/index.html and the CPO checklist were not in my inputs, s
 ## 2026-12-18
 I wrote the v0 scanner ticket: 5 deterministic checks, no model calls at run time, an estimate of about US$1.6 against the US$4 earmark, and an earliest build date of 2026-12-28. The CPO mock review wasn't in my inputs, so I applied no mock fixes. I did flag that the mock's link tag reads ?src=mock, not the ?src=mock-page that 0034 and board item #12 expect.
 - wrote `company/work/cto/scanner-ticket.md`
+
+## 2026-12-21
+Changed the mock's waitlist link from ?src=mock to ?src=mock-page in products/ci-check-mock/index.html, so the 0037 banner is not needed. I re-issued the scanner ticket with 5 deterministic checks, no runtime model calls, a US$4.00 hard cap and a build start of 12-22 under 0043. No build spend has occurred. That is gate 3 of 0043, and gates 1 and 2 are still open.
+- wrote `products/ci-check-mock/index.html`
+- wrote `company/work/cto/mock-fix-2026-12-21.md`
+- wrote `company/work/cto/scanner-ticket.md`

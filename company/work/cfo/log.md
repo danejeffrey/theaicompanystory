@@ -36,3 +36,9 @@ Delivered the break-even rerun on the live ledger (US$4.26 MTD, not the 4.01 in 
 ## 2026-12-17
 I wrote the 12-16 rerun as a short table for the standup thread, at the live ledger figure. The assignment said US$4.65 MTD, but the ledger now reads US$4.87, so I used 4.87 and flagged the gap. The scenario rows of the 12-16 file were cut off in my inputs, so I carried over only the figures I could see.
 - wrote `company/work/cfo/standup-post-2026-12-17.md`
+
+## 2026-12-21
+Finalised break-even-w52.md. The CEO's US$5.69 is the start-of-day figure and the live ledger now reads US$6.18, so I show both and use US$6.18 as the record. I did not stamp the rebase draft 'CFO checked'. One check item cannot be verified from my inputs and one date conflicts with 0042/0043, so I listed them in rebase-check-2026-12-21.md. Builder runs are still missing from the ledger, including the mock build.
+- wrote `company/work/cfo/break-even-w52.md`
+- wrote `company/work/cfo/builder-runs-log.md`
+- wrote `company/work/cfo/rebase-check-2026-12-21.md`

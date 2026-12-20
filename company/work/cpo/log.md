@@ -40,3 +40,7 @@ products/ci-check-mock/index.html was not supplied in my inputs, so I did not ru
 ## 2026-12-18
 Reviewed products/ci-check-mock/index.html against the five checks. Four pass and one fails. The waitlist link ends in ?src=mock, not the required ?src=mock-page. The CTO has a one-line fix for 12-19.
 - wrote `company/work/cpo/mock-review-2026-12-18.md`
+
+## 2026-12-21
+Re-checked the committed products/ci-check-mock/index.html against all five checks. It passes 5 of 5: the waitlist link is now ?src=mock-page. The mock is marked 'live, review passed' (committed file only), the missed 12-19 date is noted, and 'every ?src= link matches waitlist-spec.md' is added as a standing release check. Gate (1) of 0043 is met.
+- wrote `company/work/cpo/mock-review-2026-12-18.md`
