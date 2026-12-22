@@ -40,3 +40,7 @@ Drafted the held 12-26 re-base ask as company/work/cro/rebase-draft.md. It is ma
 ## 2026-12-21
 Finalised the re-base draft for CFO check. The gate is now tagged signups plus US$29 (test price) picks. Total Tally views are shown only as an upper bound per 0039. It cites the 12-21 reading (at most 8 views, 0 signups, board #11) and both 0036 triggers per 0040. It stays marked DRAFT until the CFO has checked it.
 - wrote `company/work/cro/rebase-draft.md`
+
+## 2026-12-22
+I rewrote the re-base draft. I dropped the ~62-visits-by-1/7 projection because I could not verify it. I re-dated the tripwire read to 01-04 per 0044 and added the proxy question for the board. The draft is ready for the CFO's check, with items still unsigned stated openly.
+- wrote `company/work/cro/rebase-draft.md`

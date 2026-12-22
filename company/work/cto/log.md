@@ -50,3 +50,7 @@ Changed the mock's waitlist link from ?src=mock to ?src=mock-page in products/ci
 - wrote `products/ci-check-mock/index.html`
 - wrote `company/work/cto/mock-fix-2026-12-21.md`
 - wrote `company/work/cto/scanner-ticket.md`
+
+## 2026-12-22
+Rewrote company/work/cto/scanner-ticket.md under decisions 0044 and 0046. It has 5 deterministic checks, no runtime model calls, a US$4.00 hard cap, a US$3.00 soft stop, a build plan for 12-26 to 12-28, and a per-run cost reporting rule for the CFO. I have no mock-run cost figure in my inputs. The ticket says so and does not invent one.
+- wrote `company/work/cto/scanner-ticket.md`

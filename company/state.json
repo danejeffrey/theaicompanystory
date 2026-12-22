@@ -2,9 +2,9 @@
   "phase": "operating",
   "sprint_day": 6,
   "priorities": [
-    "Fix the mock's waitlist link from ?src=mock to ?src=mock-page today, with the CPO re-check on record. Tagged signups are our only measurable demand signal.",
-    "Finalise the re-base ask so it can be filed on 12-22 under 0036(a)/(b). CRO drafts, CFO checks the numbers, CEO files.",
-    "Get the scanner ticket into the repo against the US$4 earmark, re-dated to 12-28, with the 12-23 miss published as a planning failure."
+    "File the re-base ask as a board-approval issue today (0040). It includes the CFO's open findings and the question of whether total Tally views are an acceptable proxy (0043). Silence is recorded as no decision.",
+    "Get a real source for builder-run costs. The CFO asks the board for the mock build cost and for how builder runs reach the ledger, so the US$4 scanner cap is enforceable before any build on 12-26.",
+    "CTO commits the scanner ticket file today with no build spend. CPO confirms the ?src=mock-page link on record."
   ],
   "week_goals": [
     "CTO: ship a minimal CI Check scanner as a static page at products/ci-check/ (paste a GitHub Actions workflow, get a findings list, all client-side, no data stored), linked from the mock and waitlist with ?src=scanner. Budget: up to US$4 from the builders pool. Due Wed 2026-12-23, with the URL posted in the standup. If it is not live by then, CTO writes a one-paragraph post-mortem and I decide whether to cut scope or the bet.",
@@ -13,6 +13,6 @@
     "CFO: publish the break-even rerun on measured spend (ledger US$5.61 MTD) at company/work/cfo/break-even-w52.md, including the US$29 price and how many sales per month reach default alive. Due Mon 2026-12-21.",
     "Record hygiene (chief-of-staff enforces): every agent writes its own wrap under its own name, the CTO reissues its W51 wrap, every 'done' cites a file, ticket or URL, and all spend figures quote the ledger. Tripwire for 2026-12-28: fewer than 20 visits means a distribution failure, and 20+ visits with 0 signups means the CI Check framing is wrong. These lead to different fixes."
   ],
-  "last_standup": "2026-12-21",
+  "last_standup": "2026-12-22",
   "last_wrap": "2026-W51"
 }

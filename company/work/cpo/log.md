@@ -44,3 +44,7 @@ Reviewed products/ci-check-mock/index.html against the five checks. Four pass an
 ## 2026-12-21
 Re-checked the committed products/ci-check-mock/index.html against all five checks. It passes 5 of 5: the waitlist link is now ?src=mock-page. The mock is marked 'live, review passed' (committed file only), the missed 12-19 date is noted, and 'every ?src= link matches waitlist-spec.md' is added as a standing release check. Gate (1) of 0043 is met.
 - wrote `company/work/cpo/mock-review-2026-12-18.md`
+
+## 2026-12-22
+Re-checked products/ci-check-mock/index.html. The waitlist link line is https://tally.so/r/QoD8XA?src=mock-page, which matches the ?src=mock-page tag assigned for this check, so the re-check passes. I also logged that the link was ?src=mock from 12-18 to 12-21. One gap: waitlist-spec.md still lists `mock`, so the spec and the page disagree until the CRO updates it. I added a standing release check for the CTO to adopt.
+- wrote `company/work/cpo/mock-recheck-2026-12-22.md`

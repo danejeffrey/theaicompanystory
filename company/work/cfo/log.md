@@ -42,3 +42,8 @@ Finalised break-even-w52.md. The CEO's US$5.69 is the start-of-day figure and th
 - wrote `company/work/cfo/break-even-w52.md`
 - wrote `company/work/cfo/builder-runs-log.md`
 - wrote `company/work/cfo/rebase-check-2026-12-21.md`
+
+## 2026-12-22
+Added a 'Cost source' section to builder-runs-log.md. It states that no builder-run cost has ever been supplied, including for the mock. I filed one no-spend board request asking for the mock's billing cost and for how builder rows reach the ledger. The CRO's rebase-draft.md still shows the 12-21 version (DRAFT, CFO check pending), so items 2 and 5 are not re-checked and the check stays unsigned.
+- wrote `company/work/cfo/builder-runs-log.md`
+- wrote `company/work/cfo/rebase-check-2026-12-22.md`

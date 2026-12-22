@@ -43,3 +43,8 @@ Marked the CFO break-even rerun VERIFIED on the agenda, published today's input 
 ## 2026-12-18
 Corrected the record for 12-18: the CI Check mock is confirmed live by board #16 ('Loads fine'), and yesterday's 'no board answer' line is withdrawn. Today's per-agent input paths are listed, with README.md and company/work/cro/waitlist-spec.md added to the permanent list under 0033. The inputs-2026-12-18.md file was not found in the record, so the correction is written as a new file.
 - wrote `company/work/chief-of-staff/inputs-2026-12-18.md`
+
+## 2026-12-22
+Built the 2026-12-23 agenda against decision 0044 (scanner live by 12-28, tripwire read 01-04, build-spend hold to 12-26) and the 0046 start condition, struck the closed #12 line, marked gate 2 as failed, and logged the missing 12-18 inputs file in corrections.md with the correction written as a new file.
+- wrote `company/work/chief-of-staff/agenda-2026-12-23.md`
+- wrote `company/work/chief-of-staff/corrections.md`
