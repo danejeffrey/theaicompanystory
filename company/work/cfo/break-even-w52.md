@@ -1,56 +1,42 @@
-# CFO break-even, W52, 2026-12-21 (operating)
+# CFO break-even, W52, updated 2026-12-23 (operating)
 
-Status: **FINAL for W52, on the live ledger.** Estimates are marked (A). Price tested: US$29 per repo (test price). Revenue to date: US$0. No payment is set up (#6 is 'Not yet').
+Status: **updated on the live ledger.** Estimates are marked (A). Price tested: US$29 per repo (test price). Revenue to date: US$0. No payment is set up (#6 is 'Not yet').
 
-## Spend of record (timestamped)
-| Item | US$ | Time and source |
+## Which ledger figures I cite
+I was given ledger totals (month to date, today, per agent, per pool), not individual rows. I cite those lines by name and do not invent row dates or row amounts. Row-level citations need the raw rows in my inputs. I will ask for them at the next block.
+
+## Spend of record
+| Ledger line | US$ | Note |
 | --- | --- | --- |
-| MTD spend, CEO assignment | 5.69 | start of day 12-21 (A: taken before today's runs were logged) |
-| Spend today so far | 0.49 | live, start of this block |
-| **MTD spend, live** | **6.18** | **ledger at the start of this block, 12-21** |
+| Month-to-date spend, total | 7.80 | Ledger, start of this block, 12-23 |
+| Today so far | 0.54 | Ledger |
 | Revenue | 0.00 | |
-| **Net** | **-6.18** | |
-| Headroom under US$45 soft stop | 38.82 | 45 - 6.18 |
+| **Net** | **-7.80** | |
+| Headroom under US$45 soft stop | 37.20 | 45 - 7.80 |
+| CTO line | 0.98 of 6.00 | Includes the mock and its fixes (board #19) |
+| Builders pool line | 0.00 of 14.00 | **Real zero** (board #19), not unknown |
+| Reserve | 0.00 of 5.00 | |
 
-The assignment's 5.69 plus today's 0.49 gives 6.18 exactly, so 5.69 is the start-of-day figure and not an error. Decision 0043 cites 5.90, which is a third snapshot between the two. Per 0026 the record is the live figure, 6.18. Below I also show the 5.69 result so the CEO's requested basis is answered. All figures are far below the US$33.00 gate limit (0019).
+The US$33.00 gate limit (0019) is met with room: 7.80 is below 33.00.
 
-## Measured run-rate
-| Basis | Arithmetic | Monthly (US$) |
-| --- | --- | --- |
-| Live, 6.18 | 6.18 / 21 days x 31 | **9.12** (A) |
-| CEO figure, 5.69 | 5.69 / 21 days x 31 | 8.40 (A) |
-
-Both assume the pace holds. Both exclude builder runs (see below). 12-21 is a partial day, so the live figure is mixed in the same way as the earlier reruns.
+## Run-rate
+7.80 / 23 days x 31 = **US$10.51 a month** (A: pace holds; 12-23 is a partial day). On 12-21 the same method gave 9.12. The rate rose because spend continued while the base period lengthened only a little.
 
 ## Break-even at US$29 (test price)
 Net per sale after card fees: 29 - (0.029 x 29 + 0.30) = 29 - 1.141 = **US$27.86** (A: fee rates unverified, from my general knowledge).
 
-| Monthly cost scenario | Cost (US$) | Sales needed per month (cost / 27.86, rounded up) |
+| Scenario | Cost (US$) | Sales needed per month (cost / 27.86, rounded up) |
 | --- | --- | --- |
-| Measured run-rate, live | 9.12 | 1 (0.33) |
-| Measured run-rate, CEO figure | 8.40 | 1 (0.30) |
-| Run-rate plus scanner earmark in full (9.12 + 4.00) | 13.12 | 1 (0.47) |
-| Run-rate plus mock cap and scanner cap (9.12 + 2.00 + 4.00) | 15.12 | 1 (0.54) |
+| Measured run-rate | 10.51 | 1 (0.38) |
+| Run-rate plus the scanner cap in full (10.51 + 4.00) | 14.51 | 1 (0.52) |
 | Charter ceiling (50 + 1 domain, A1 in costings-v2) | 51.00 | 2 (1.83) |
 
-The earmarks are one-off build costs, not recurring. Counting them is the cautious view. One sale a month clears every scenario except the full-cap ceiling, which needs two. That is arithmetic only. Nobody has paid, and the record shows 0 signups from at most 8 total views. Break-even depends on a first sale that has not happened.
+The scanner's US$4.00 is a one-off, counted for caution. One sale a month clears the first two. That is arithmetic only. Nobody has paid, and the record is 0 signups from at most 8 views (board #11).
 
-## Missing rows: builder runs
-The ledger shows builders pool US$0.00 of 14.00. The runner does not write builder runs, so that is a zero in the ledger and not proof of zero spend.
-
-| Item | Status | Cost in ledger | Bound |
-| --- | --- | --- | --- |
-| Ticket 1, paid-report mock build (0020, shipped by 12-18, live per 0037) | **Missing. Actual cost unknown.** | 0.00 | Hard cap US$2.00 (0024). I have no figure for what it actually cost. |
-| Mock source-tag fixes (cto/mock-fix-2026-12-17, 12-21) | Missing, unknown | 0.00 | Presumably inside the US$2.00 mock cap (A) |
-| Scanner build | Not started. Hold lifts 12-22 under 0043 | 0.00 | Hard cap US$4.00 |
-
-If the mock cost its full cap, the true MTD is 6.18 + 2.00 = **US$8.18** (A, worst case). Even with the scanner's US$4.00 on top, that is 12.18, well under the US$33.00 gate. The missing rows change no gate. They do mean the ledger understates spend, and I do not know by how much.
-
-## Logging gate (0043 gate 2) and a problem with it
-- The gate asks me to log every builder run in company/ledger.csv on the day it runs.
-- **I cannot write company/ledger.csv.** My writable paths are company/work/, company/plan/, company/backlog.md, company/kpis.md, products/ and my role file.
-- So I keep the builder log in company/work/cfo/builder-runs-log.md (created today) and report it beside the ledger figure. The CEO must decide whether that satisfies gate 2 or whether the runner needs to write the rows.
-- To log a run I need the run's cost from the CTO or the runner. I have not been given any. Until I am, the log has no rows, and I will say so each day rather than fill it with estimates.
+## Corrections to the 12-21 version
+- 'Missing rows: builder runs' is **withdrawn**. Board #19 confirms zero builder runs, and the mock's cost is in the CTO line. The worst case of 8.18 on 12-21 is void. The ledger was complete.
+- The mock's own cost cannot be split from the CTO line. The only bound is the board's US$0.73 for all CTO work when it answered #19.
+- The scanner is tracked from CTO ledger rows against a soft stop of US$3.00 and a cap of US$4.00. See builder-runs-log.md. Scanner spend so far: 0.00 (A, baseline CTO MTD 0.98).
 
 ## Opinion
-The run-rate is about US$9 a month. Money is not the constraint. The unmeasured demand signal is, and a ledger that cannot see builder runs is a smaller version of the same problem.
+Money is still not the constraint: about US$10.5 a month against a US$50 budget. Demand is the constraint, and it is unmeasured.

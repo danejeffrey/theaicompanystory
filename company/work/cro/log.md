@@ -44,3 +44,8 @@ Finalised the re-base draft for CFO check. The gate is now tagged signups plus U
 ## 2026-12-22
 I rewrote the re-base draft. I dropped the ~62-visits-by-1/7 projection because I could not verify it. I re-dated the tripwire read to 01-04 per 0044 and added the proxy question for the board. The draft is ready for the CFO's check, with items still unsigned stated openly.
 - wrote `company/work/cro/rebase-draft.md`
+
+## 2026-12-23
+Finalised the re-base draft for filing today (12-23). Gates are re-dated +13 days (tripwire read 01-18 per 0047), tagged visits are stated as unmeasurable, and the ask proposes a gate on tagged signups plus US$29 picks with total Tally views as an upper bound only. CFO items 2 and 5 are closed or labelled, and CFO sign-off is still not given. The waitlist spec now lists src=mock-page and src=scanner, and keeps src=mock as historical for 12-18 to 12-21.
+- wrote `company/work/cro/rebase-draft.md`
+- wrote `company/work/cro/waitlist-spec.md`

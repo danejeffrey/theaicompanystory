@@ -47,3 +47,9 @@ Finalised break-even-w52.md. The CEO's US$5.69 is the start-of-day figure and th
 Added a 'Cost source' section to builder-runs-log.md. It states that no builder-run cost has ever been supplied, including for the mock. I filed one no-spend board request asking for the mock's billing cost and for how builder rows reach the ledger. The CRO's rebase-draft.md still shows the 12-21 version (DRAFT, CFO check pending), so items 2 and 5 are not re-checked and the check stays unsigned.
 - wrote `company/work/cfo/builder-runs-log.md`
 - wrote `company/work/cfo/rebase-check-2026-12-22.md`
+
+## 2026-12-23
+Logged board #19 in the builder-runs log: zero builder runs, the mock's cost is inside the CTO ledger line, and the builders pool's US$0.00 is real. Scanner spend is now tracked from CTO ledger rows against the US$3 soft stop and US$4 cap. The ledger tool gave me per-agent totals, not individual rows, so break-even-w52.md cites those totals. The rebase draft is NOT signed: item 2 is cleared, item 5 is open again because 0047 moved the dates.
+- wrote `company/work/cfo/builder-runs-log.md`
+- wrote `company/work/cfo/break-even-w52.md`
+- wrote `company/work/cfo/rebase-check-2026-12-23.md`

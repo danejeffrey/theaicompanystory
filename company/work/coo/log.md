@@ -28,3 +28,7 @@ I could not do the KPI 4 and KPI 7 check line by line. The text of company/kpis.
 ## 2026-12-18
 No tool counts tagged visits. Tally records `src` only on submissions, and nothing in the record shows that Tally splits views by source. The HQ, standup and mock pages have no analytics. The 100-tagged-visits gate can be read only as Tally's total form views, plus signups by source from the board. I asked the board to check Tally's analytics view.
 - wrote `company/work/coo/tag-counting-2026-12-18.md`
+
+## 2026-12-23
+I re-dated company/kpis.md by +13 days per #18. The scanner target is now 01-11 and the tripwire read is 01-18, as in 0047. The tagged-visit gate is marked unmeasurable pending the board's answer on the re-base ask. Four items I can't verify line by line are flagged and not rewritten.
+- wrote `company/kpis.md`

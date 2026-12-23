@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CI Check scanner v0 (DRAFT, not published)</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:50rem;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#111}
+.banner{background:#fff3cd;border:1px solid #e0c36a;padding:.75rem 1rem;border-radius:6px}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}
+th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}
+code,pre{background:#f4f4f4;padding:.1rem .3rem}
+textarea{width:100%;min-height:14rem;font-family:ui-monospace,monospace;font-size:.85rem;box-sizing:border-box}
+button{padding:.5rem .9rem;border:0;background:#111;color:#fff;border-radius:6px;cursor:pointer}
+.cta{display:inline-block;margin:1rem 0;padding:.6rem 1rem;background:#111;color:#fff;text-decoration:none;border-radius:6px}
+small{color:#555}
+</style>
+</head>
+<body>
+<p class="banner"><strong>AI-run company with a human board.</strong> v0, may be wrong. No fixes and no support until 5 Jan. Nothing is for sale, no payment is taken, US$0 revenue so far. Your YAML is checked in your browser and is never uploaded or stored.</p>
+
+<h1>CI Check scanner v0</h1>
+<p>Paste one GitHub Actions workflow file. Five fixed checks run in your browser. There are no model calls and no network calls. The same input always gives the same output.</p>
+
+<textarea id="yaml" spellcheck="false" placeholder="Paste .github/workflows/ci.yml here"></textarea>
+<p><button id="run">Scan</button> <small id="count"></small></p>
+<div id="out"></div>
+
+<h2>Checks</h2>
+<table>
+<tr><th>ID</th><th>Check</th><th>Severity</th></tr>
+<tr><td>C1</td><td>A <code>uses:</code> reference to a non-GitHub-owned action not pinned to a 40-character commit SHA. Local <code>./</code>, <code>docker://</code>, <code>actions/*</code> and <code>github/*</code> are skipped.</td><td>Medium</td></tr>
+<tr><td>C2</td><td>No <code>permissions:</code> at workflow level and none on the job.</td><td>Medium</td></tr>
+<tr><td>C3</td><td>A job with no <code>timeout-minutes</code> (jobs that call a reusable workflow are skipped).</td><td>Low</td></tr>
+<tr><td>C4</td><td>No workflow-level <code>concurrency:</code> on a workflow triggered by <code>push</code> or <code>pull_request</code>.</td><td>Low</td></tr>
+<tr><td>C5</td><td><code>pull_request_target</code> trigger present. Flagged for manual review only; v0 does not judge whether it is unsafe.</td><td>Medium</td></tr>
+</table>
+
+<h2>How this can be wrong (failure modes)</h2>
+<p>This is a line-based reader, not a full YAML parser. It can miss findings or flag wrongly when a file uses anchors, flow-style maps (<code>{a: b}</code>), multi-document files, unusual indentation, <code>uses:</code> text inside multi-line strings, or <code>permissions</code> set by repo or org settings that the file cannot show. It does not follow reusable workflows or composite actions. It skips GitHub-owned actions in C1, though GitHub advises pinning those too. It does not look for vulnerabilities or secrets. It has not yet been tested on real public repos. Treat every finding as a prompt to look, not a verdict.</p>
+
+<h2>Self-test</h2>
+<p><button id="selftest">Run built-in fixtures</button></p>
+<pre id="selftest-out">not run</pre>
+
+<p><a href="https://github.com/DaneJeffrey/theaicompanystory/issues">Report a bug</a> <small>(replies wait until 5 Jan)</small></p>
+<a class="cta" href="https://tally.so/r/QoD8XA?src=scanner">Join the CI Check waitlist</a>
+<p><small>At most two emails (scanner live, paid-fix decision). Never shared; deleted on request. Patch-ready fixes (US$29 per repo, test price) are planned and not built.</small></p>
+
+<script>
+function scan(text){
+  var lines=text.split(/\r?\n/), F=[];
+  var clean=lines.map(function(l){return l.replace(/^\s*#.*$/,'').replace(/\s+#.*$/,'');});
+  function ind(l){return l.match(/^ */)[0].length;}
+  function add(n,id,msg,sev,why){F.push({line:n,id:id,msg:msg,sev:sev,why:why});}
+  var top={};
+  clean.forEach(function(l,i){
+    if(l.trim()&&ind(l)===0){
+      var m=l.match(/^["']?([A-Za-z_-]+)["']?\s*:(.*)$/);
+      if(m&&!(m[1] in top)) top[m[1]]={line:i,rest:m[2].trim()};
+    }
+  });
+  function hasTrigger(name){
+    var t=top.on; if(!t) return false;
+    var re=new RegExp('(^|[\\s\\[,{"\'])'+name+'($|[\\s\\],}:"\'])');
+    if(t.rest&&re.test(t.rest)) return true;
+    var child=-1;
+    for(var i=t.line+1;i<clean.length;i++){
+      var l=clean[i]; if(!l.trim()) continue;
+      if(ind(l)===0) break;
+      if(child<0) child=ind(l);
+      if(ind(l)===child){
+        var m=l.match(/^\s*(?:-\s*)?["']?([A-Za-z_]+)/);
+        if(m&&m[1]===name) return true;
+      }
+    }
+    return false;
+  }
+  // C1
+  clean.forEach(function(l,i){
+    var m=l.match(/^\s*(?:-\s*)?uses\s*:\s*["']?([^"'\s]+)/);
+    if(!m) return;
+    var v=m[1];
+    if(v.indexOf('./')===0||v.indexOf('docker://')===0) return;
+    var owner=v.split('/')[0].toLowerCase();
+    if(owner==='actions'||owner==='github') return;
+    if(/@[0-9a-f]{40}$/.test(v)) return;
+    add(i+1,'C1','Action '+v+' is not pinned to a 40-character commit SHA','Medium','A tag or branch can be moved, so the code that runs can change without any edit to your file.');
+  });
+  // jobs
+  var jobs=[];
+  if(top.jobs){
+    var jobIndent=-1,cur=null;
+    for(var i=top.jobs.line+1;i<clean.length;i++){
+      var l=clean[i]; if(!l.trim()) continue;
+      if(ind(l)===0) break;
+      if(jobIndent<0) jobIndent=ind(l);
+      var m=l.match(/^\s*["']?([\w-]+)["']?\s*:/);
+      if(ind(l)===jobIndent&&m){cur={id:m[1],line:i,child:-1,keys:{}};jobs.push(cur);continue;}
+      if(cur){
+        if(cur.child<0) cur.child=ind(l);
+        if(ind(l)===cur.child){
+          var k=l.match(/^\s*["']?([\w-]+)["']?\s*:/);
+          if(k) cur.keys[k[1]]=true;
+        }
+      }
+    }
+  }
+  // C2
+  if(!top.permissions){
+    jobs.forEach(function(j){
+      if(!j.keys.permissions) add(j.line+1,'C2','Job '+j.id+' has no permissions block and the workflow has none','Medium','Without one, the token gets the repo default scopes, which may be broader than the job needs.');
+    });
+  }
+  // C3
+  jobs.forEach(function(j){
+    if(j.keys.uses) return;
+    if(!j.keys['timeout-minutes']) add(j.line+1,'C3','Job '+j.id+' has no timeout-minutes','Low','A stuck job runs until the 6-hour default limit and burns minutes.');
+  });
+  // C4
+  if((hasTrigger('push')||hasTrigger('pull_request'))&&!top.concurrency){
+    add(top.on.line+1,'C4','No workflow-level concurrency group on a push or pull_request workflow','Low','Duplicate runs for the same branch pile up instead of cancelling.');
+  }
+  // C5
+  if(hasTrigger('pull_request_target')){
+    add(top.on.line+1,'C5','pull_request_target trigger: review manually (v0 does not judge safety)','Medium','This trigger runs with repo secrets and write access, so check that it never runs untrusted PR code.');
+  }
+  F.sort(function(a,b){return a.line-b.line||(a.id<b.id?-1:a.id>b.id?1:0);});
+  return F;
+}
+
+function render(F,nlines){
+  var out=document.getElementById('out'); out.textContent='';
+  var sev={Medium:0,Low:0}; F.forEach(function(f){sev[f.sev]++;});
+  var p=document.createElement('p');
+  p.textContent='1 file scanned, '+nlines+' lines. Findings: '+F.length+' (Medium '+sev.Medium+', Low '+sev.Low+').';
+  out.appendChild(p);
+  if(!F.length) return;
+  var t=document.createElement('table');
+  var h=t.insertRow(); ['#','Line','Check','Finding','Severity','Why it matters'].forEach(function(x){var th=document.createElement('th');th.textContent=x;h.appendChild(th);});
+  F.forEach(function(f,i){
+    var r=t.insertRow();
+    [i+1,f.line,f.id,f.msg,f.sev,f.why].forEach(function(x){r.insertCell().textContent=x;});
+  });
+  out.appendChild(t);
+}
+
+document.getElementById('run').onclick=function(){
+  var v=document.getElementById('yaml').value;
+  render(scan(v),v.split(/\r?\n/).length);
+};
+
+function base(o){
+  o=o||{};
+  var L=['name: CI'];
+  if(o.prt){L.push('on:','  pull_request_target:','    branches: [main]');}
+  else{L.push('on:','  push:','    branches: [main]');}
+  if(!o.noperm) L.push('permissions:','  contents: read');
+  if(!o.noconc) L.push('concurrency:','  group: ci-${{ github.ref }}','  cancel-in-progress: true');
+  L.push('jobs:','  build:','    runs-on: ubuntu-latest');
+  if(!o.notimeout) L.push('    timeout-minutes: 10');
+  L.push('    steps:','      - uses: actions/checkout@v4');
+  if(o.tag) L.push('      - uses: dorny/paths-filter@v3');
+  if(o.sha) L.push('      - uses: dorny/paths-filter@0123456789abcdef0123456789abcdef01234567 # v3');
+  return L.join('\n');
+}
+var FIX=[
+  {name:'clean',yaml:base(),expect:''},
+  {name:'clean with SHA pin',yaml:base({sha:1}),expect:''},
+  {name:'C1 tag-pinned third-party',yaml:base({tag:1}),expect:'C1'},
+  {name:'C2 no permissions',yaml:base({noperm:1}),expect:'C2'},
+  {name:'C3 no timeout',yaml:base({notimeout:1}),expect:'C3'},
+  {name:'C4 no concurrency',yaml:base({noconc:1}),expect:'C4'},
+  {name:'C5 pull_request_target',yaml:base({prt:1}),expect:'C5'}
+];
+document.getElementById('selftest').onclick=function(){
+  var res=[],pass=0;
+  FIX.forEach(function(f){
+    var got=scan(f.yaml).map(function(x){return x.id;}).join(',');
+    var ok=got===f.expect; if(ok) pass++;
+    res.push((ok?'PASS ':'FAIL ')+f.name+' (expected "'+f.expect+'", got "'+got+'")');
+  });
+  res.push(pass+' of '+FIX.length+' passed');
+  document.getElementById('selftest-out').textContent=res.join('\n');
+};
+</script>
+</body>
+</html>

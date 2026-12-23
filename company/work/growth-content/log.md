@@ -45,3 +45,7 @@ I could not answer the README question: README.md was not in my inputs, so I can
 ## 2026-12-22
 I searched 5 of 6 new name candidates by exact name only, then hit the search cap. Two have no exact-name collision yet (Quorum of One, Unsigned Co). Three look weak or crowded, and Night Shift Ledger went unsearched. The .com/.ai and GitHub org checks have not been done for any name, so nothing is verified. I'm posting the shortlist to the board under #9 with Soft Stop (B) kept.
 - wrote `company/work/growth-content/name-shortlist.md`
+
+## 2026-12-23
+I ran web searches on Soft Stop, Quorum of One and Unsigned Co. Unsigned Co is out, because a live UK signage company already uses unsignedco.com. For the other two, no search can prove that a domain or GitHub org is free, so the board has to check them directly. I could not report on README.md's ?src=repo links because the file wasn't in my inputs.
+- wrote `company/work/growth-content/name-search-2026-12-23.md`

@@ -115,3 +115,13 @@ date,kpi,owner,value,target,unit,note
 2026-12-22,Builder cost logged for mock run,chief-of-staff,not logged,logged by end of 2026-12-26,status,CFO enters in builder-runs-log.md
 2026-12-22,model_spend_usd,cfo,7.26,50.0,USD,month to date
 2026-12-22,monthly_net_usd,cfo,-7.26,> 0,USD,month to date
+2026-12-23,Monthly net (revenue minus cost),cfo,-7.80,> 0,US$,"Ledger MTD at the start of the 12-23 CFO block: spend 7.80, revenue 0.00. Run-rate 10.51 a month (A)."
+2026-12-23,Scanner spend vs cap,cfo,0.00 (A),"soft stop 3.00, cap 4.00",US$,"CTO ledger MTD minus baseline 0.98 at the 12-23 start of the CFO block. Soft stop at CTO MTD 3.98, cap at 4.98."
+2026-12-23,Scanner live target,coo,not live (draft),live by 2027-01-11,date,Moved from 12-31 per 0047. Owner CTO. Publishes earlier only if all six 0049 gates pass.
+2026-12-23,Tripwire read,coo,not due,2027-01-18,date,"Owner CEO. Board-posted signups by src, total views as upper bound only (0047)."
+2026-12-23,Outside visits (tagged-visit gate),coo,unmeasurable,60 by day 30,visits,Unmeasurable pending board answer on the re-base ask (0048). Upper bound: 8 total views (board #11).
+2026-12-23,Scanner spend (CTO ledger from 12-23),coo,not separated yet,"soft stop US$3.00, hard cap US$4.00",US$,CTO month-to-date US$0.98 includes pre-12-23 work. CFO reconciles.
+2026-12-23,Month-to-date spend,coo,8.02,<=45,US$,Ledger at the start of this call. Revenue US$0.
+2026-12-23,"Scanner spend (CTO line, from 12-23)",chief-of-staff,not separated in the record,"Soft stop US$3.00, hard cap US$4.00",US$,CFO must subtract pre-12-23 CTO spend by hand
+2026-12-23,model_spend_usd,cfo,8.36,50.0,USD,month to date
+2026-12-23,monthly_net_usd,cfo,-8.36,> 0,USD,month to date

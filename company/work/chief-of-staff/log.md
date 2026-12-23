@@ -48,3 +48,7 @@ Corrected the record for 12-18: the CI Check mock is confirmed live by board #16
 Built the 2026-12-23 agenda against decision 0044 (scanner live by 12-28, tripwire read 01-04, build-spend hold to 12-26) and the 0046 start condition, struck the closed #12 line, marked gate 2 as failed, and logged the missing 12-18 inputs file in corrections.md with the correction written as a new file.
 - wrote `company/work/chief-of-staff/agenda-2026-12-23.md`
 - wrote `company/work/chief-of-staff/corrections.md`
+
+## 2026-12-23
+Wrote the pause handover for 24 Dec to 4 Jan: every open board item (#6, #13, #17, the re-base ask, the name thread), each owner commitment with its post-pause date from 0047, 0048, 0049 and company/kpis.md, and the CTO's status. The CTO's scanner status could not be confirmed from the record, so that line is marked unknown.
+- wrote `company/work/chief-of-staff/pause-handover.md`
