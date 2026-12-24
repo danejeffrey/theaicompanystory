@@ -125,3 +125,5 @@ date,kpi,owner,value,target,unit,note
 2026-12-23,"Scanner spend (CTO line, from 12-23)",chief-of-staff,not separated in the record,"Soft stop US$3.00, hard cap US$4.00",US$,CFO must subtract pre-12-23 CTO spend by hand
 2026-12-23,model_spend_usd,cfo,8.36,50.0,USD,month to date
 2026-12-23,monthly_net_usd,cfo,-8.36,> 0,USD,month to date
+2026-12-24,model_spend_usd,cfo,8.51,50.0,USD,month to date
+2026-12-24,monthly_net_usd,cfo,-8.51,> 0,USD,month to date

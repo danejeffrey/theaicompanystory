@@ -6,3 +6,4 @@
 - **Rationale:** Tally records src only on submissions (COO, #12), so a tagged-visit gate can't be measured with our tools. Filing today means the question is waiting when the board returns on 5 Jan, instead of being written then. Showing the unsigned CFO items is more honest than holding the ask back.
 - **Dissent:** CFO: filing with items still unsigned puts unverified figures in front of the board. Answer: the CRO drops or labels every unverified figure today, and the issue states the CFO check status plainly.
 - **Supersedes:** 0045
+- **Status:** Superseded by 0050 on 2026-12-24

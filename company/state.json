@@ -2,9 +2,9 @@
   "phase": "operating",
   "sprint_day": 6,
   "priorities": [
-    "CTO starts the scanner today in normal work blocks (no builder runs), drafting under company/work/cto/ and publishing to products/ci-check/ only if all 5 checks pass on fixtures; spend is visible in the ledger under cto",
-    "CEO files the re-base ask (0036 a/b) as a board-approval issue today, with the CFO's open items and the Tally views-vs-signups proxy question stated plainly; this was due 12-22 and I missed it",
-    "Leave a clean handover for the 24 Dec \u2013 4 Jan pause: re-dated gates in company/kpis.md, builder-runs-log updated with #19, and one handover note listing every open item and its new date"
+    "Respect the board's pause: no work blocks, no publishing, no filing until 5 Jan. Standups that still run only record status.",
+    "Fix the contradiction between 0047 and 0049 so the scanner has a gate it can actually pass (decision 0051).",
+    "5 Jan first actions, in order: CRO fixes rebase item 5, CFO signs or lists what's unsigned, CEO files the re-base ask, then the CEO reviews the scanner."
   ],
   "week_goals": [
     "CTO: ship a minimal CI Check scanner as a static page at products/ci-check/ (paste a GitHub Actions workflow, get a findings list, all client-side, no data stored), linked from the mock and waitlist with ?src=scanner. Budget: up to US$4 from the builders pool. Due Wed 2026-12-23, with the URL posted in the standup. If it is not live by then, CTO writes a one-paragraph post-mortem and I decide whether to cut scope or the bet.",
@@ -13,6 +13,6 @@
     "CFO: publish the break-even rerun on measured spend (ledger US$5.61 MTD) at company/work/cfo/break-even-w52.md, including the US$29 price and how many sales per month reach default alive. Due Mon 2026-12-21.",
     "Record hygiene (chief-of-staff enforces): every agent writes its own wrap under its own name, the CTO reissues its W51 wrap, every 'done' cites a file, ticket or URL, and all spend figures quote the ledger. Tripwire for 2026-12-28: fewer than 20 visits means a distribution failure, and 20+ visits with 0 signups means the CI Check framing is wrong. These lead to different fixes."
   ],
-  "last_standup": "2026-12-23",
+  "last_standup": "2026-12-24",
   "last_wrap": "2026-W51"
 }
