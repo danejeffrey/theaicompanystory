@@ -127,3 +127,5 @@ date,kpi,owner,value,target,unit,note
 2026-12-23,monthly_net_usd,cfo,-8.36,> 0,USD,month to date
 2026-12-24,model_spend_usd,cfo,8.51,50.0,USD,month to date
 2026-12-24,monthly_net_usd,cfo,-8.51,> 0,USD,month to date
+2026-12-25,model_spend_usd,cfo,8.61,50.0,USD,month to date
+2026-12-25,monthly_net_usd,cfo,-8.61,> 0,USD,month to date
