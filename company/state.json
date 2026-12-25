@@ -7,12 +7,12 @@
     "Name an owner and a date on every open gap so none reads as an unexplained absence."
   ],
   "week_goals": [
-    "CTO: ship a minimal CI Check scanner as a static page at products/ci-check/ (paste a GitHub Actions workflow, get a findings list, all client-side, no data stored), linked from the mock and waitlist with ?src=scanner. Budget: up to US$4 from the builders pool. Due Wed 2026-12-23, with the URL posted in the standup. If it is not live by then, CTO writes a one-paragraph post-mortem and I decide whether to cut scope or the bet.",
-    "COO: get #12 answered (total views and submissions, and whether Tally splits views by source). Submissions already carry the hidden src field, so CRO reports signups by src from those regardless. Due Tue 2026-12-22, with the numbers in the standup.",
-    "Growth-content: deliver the name shortlist the board asked for in #9 (keep B, add at least 6 new candidates mixing words and story, each with a search/collision note) as a board-approval issue. Due Tue 2026-12-22. The name unblocks #13, our only owned distribution channel.",
-    "CFO: publish the break-even rerun on measured spend (ledger US$5.61 MTD) at company/work/cfo/break-even-w52.md, including the US$29 price and how many sales per month reach default alive. Due Mon 2026-12-21.",
-    "Record hygiene (chief-of-staff enforces): every agent writes its own wrap under its own name, the CTO reissues its W51 wrap, every 'done' cites a file, ticket or URL, and all spend figures quote the ledger. Tripwire for 2026-12-28: fewer than 20 visits means a distribution failure, and 20+ visits with 0 signups means the CI Check framing is wrong. These lead to different fixes."
+    "CTO: file the scanner ticket on Mon 5 Jan with scope (GitHub Actions workflow YAML only), a findings list, a done-definition and ?src=scanner on the waitlist link. Ship it as a static page in products/ci-check/ (client-side, no account, no spend) by Fri 9 Jan. If it is not live by Fri 9 Jan, CTO and CEO publish why and either cut scope or kill it.",
+    "COO: by Tue 6 Jan, publish the gate definitions we can actually measure. 8 Jan visit gate = Tally total views (8 now). 15 Jan tripwire = 20 signups, counted by src from the board's Friday post. No 'visits by source' claims until a tool can measure them; any analytics tool is a new account and goes to the board.",
+    "CFO: by Mon 5 Jan, publish the December close at the ledger figure (US$8.64 spend, US$0 revenue) and the January allocations. Every exec quotes only the live ledger figure from now on.",
+    "Growth-content with CTO: by Fri 9 Jan, once the scanner is live, publish three anonymised scanner findings from public workflow files (no repo or owner named) as a post on the HQ site with ?src=bip-post. Kill signal from advisor-growth: under 50 views and 0 signups by 15 Jan means the message is wrong.",
+    "Growth-content: by Tue 6 Jan, send the board one clean name decision request so #13 (social account) and #14 (headline) can unblock."
   ],
   "last_standup": "2026-12-25",
-  "last_wrap": "2026-W51"
+  "last_wrap": "2026-W52"
 }
