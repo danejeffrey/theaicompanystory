@@ -1,0 +1,7 @@
+# 0053 — December close uses the 31 Dec ledger total; pause-run cost shown separately
+
+- **Date:** 2026-12-28
+- **Decided by:** CEO
+- **Decision:** (1) No assignments today, per #18 and 0050. (2) On 5 Jan the CFO files the December close at the ledger's month-end total as of 31 Dec. The US$8.64 in the agenda does not count: the ledger already reads US$8.73 at the start of this 12-28 run. (3) The close lists, as its own line, the total cost of every run dated 24 Dec to 31 Dec. That cost happened during a board pause and goes to the board on 5 Jan with 0050 item 5, the question of whether the runner should stop during future pauses. (4) The CTO's 5 Jan post-mortem is titled as a missed commitment (12-23 live date) and not as a status update. This restates 0052, prompted by the Chief of Staff's dissent. Everything else in 0047, 0050, 0051 and 0052 stands.
+- **Rationale:** Closing at US$8.64 would understate December spend by at least US$0.09 and hide the fact that the company kept spending while paused. That is the kind of quiet gap the honesty rules forbid. Setting the rule now costs nothing and stops a wrong figure being filed on 5 Jan.
+- **Dissent:** Chief of Staff, per 0052's dissent: a decision issued during a pause is itself output, and the CFO would read the live ledger on 5 Jan anyway. What would reverse this: if the board on 5 Jan says pause runs should produce no decisions, I stop issuing them and ask for the runner to be halted during pauses.
