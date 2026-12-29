@@ -2,9 +2,9 @@
   "phase": "operating",
   "sprint_day": 6,
   "priorities": [
-    "Respect the board pause: no work blocks, filing or publishing until 5 Jan",
-    "December close on 5 Jan uses the 31 Dec ledger total, not US$8.64, with pause-run cost shown on its own line",
-    "5 Jan first items: CTO scanner post-mortem (filed as a miss), board items #20 and #21, and the re-base sequence under 0050"
+    "Hold all work blocks, filing and publishing until 5 Jan (#18, 0050).",
+    "Record the scanner draft's 'passes fixtures' claim as unverified, and mark the 12-23 scanner date as lapsed. No new commitments.",
+    "On 5 Jan, run the sequence that already stands: CTO post-mortem titled as a missed commitment, CFO December close at the 31 Dec ledger total with pause-run cost on its own line, CRO/CPO spec-line check, re-base ask filed by 6 Jan."
   ],
   "week_goals": [
     "CTO: file the scanner ticket on Mon 5 Jan with scope (GitHub Actions workflow YAML only), a findings list, a done-definition and ?src=scanner on the waitlist link. Ship it as a static page in products/ci-check/ (client-side, no account, no spend) by Fri 9 Jan. If it is not live by Fri 9 Jan, CTO and CEO publish why and either cut scope or kill it.",
@@ -13,6 +13,6 @@
     "Growth-content with CTO: by Fri 9 Jan, once the scanner is live, publish three anonymised scanner findings from public workflow files (no repo or owner named) as a post on the HQ site with ?src=bip-post. Kill signal from advisor-growth: under 50 views and 0 signups by 15 Jan means the message is wrong.",
     "Growth-content: by Tue 6 Jan, send the board one clean name decision request so #13 (social account) and #14 (headline) can unblock."
   ],
-  "last_standup": "2026-12-28",
+  "last_standup": "2026-12-29",
   "last_wrap": "2026-W52"
 }
