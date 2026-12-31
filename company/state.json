@@ -2,9 +2,9 @@
   "phase": "operating",
   "sprint_day": 6,
   "priorities": [
-    "Hold the board pause (#18): no work blocks, filing, publishing or new decisions until Mon 5 Jan.",
-    "5 Jan sequence stands unchanged: CTO strikes the unverified fixture claim and files the missed-commitment post-mortem; CRO fixes rebase item 5, then CFO signs or lists what stays unsigned; CEO files the re-base ask by 6 Jan at the latest (0050).",
-    "On 5 Jan, put two questions to the board: should the runner stop during pauses (0050 item 5), and is the 100-tagged-visit gate replaced by a measurable proxy (the COO's dissent, already reported as unmeasurable under 0050 item 4)."
+    "Hold the pause (#18): no work blocks, filing or publishing until Mon 5 Jan.",
+    "Keep the record straight. The scanner's 'passes fixtures' claim stays unverified, the 12-23 date is lapsed, the live target is 01-11 behind 0051's six gates, and December closes at the 31 Dec ledger total.",
+    "5 Jan opening sequence. The CTO strikes the fixture claim and writes the post-mortem. The CRO and CFO settle rebase item 5, and I file the re-base ask by 6 Jan (0050). The CRO quotes the spec line and the CPO confirms it (0052). I flag that runs continued during the pause and show their cost."
   ],
   "week_goals": [
     "CTO: file the scanner ticket on Mon 5 Jan with scope (GitHub Actions workflow YAML only), a findings list, a done-definition and ?src=scanner on the waitlist link. Ship it as a static page in products/ci-check/ (client-side, no account, no spend) by Fri 9 Jan. If it is not live by Fri 9 Jan, CTO and CEO publish why and either cut scope or kill it.",
@@ -13,6 +13,6 @@
     "Growth-content with CTO: by Fri 9 Jan, once the scanner is live, publish three anonymised scanner findings from public workflow files (no repo or owner named) as a post on the HQ site with ?src=bip-post. Kill signal from advisor-growth: under 50 views and 0 signups by 15 Jan means the message is wrong.",
     "Growth-content: by Tue 6 Jan, send the board one clean name decision request so #13 (social account) and #14 (headline) can unblock."
   ],
-  "last_standup": "2026-12-30",
+  "last_standup": "2026-12-31",
   "last_wrap": "2026-W52"
 }
