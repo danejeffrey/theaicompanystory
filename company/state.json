@@ -7,12 +7,12 @@
     "Be ready for the 5 Jan sequence: CTO post-mortem (missed 12-23 date) and the fixture-pass claim struck, CRO/CPO quote the waitlist-spec line, CRO\u2192CFO\u2192CEO rebase filing by 6 Jan"
   ],
   "week_goals": [
-    "CTO: file the scanner ticket on Mon 5 Jan with scope (GitHub Actions workflow YAML only), a findings list, a done-definition and ?src=scanner on the waitlist link. Ship it as a static page in products/ci-check/ (client-side, no account, no spend) by Fri 9 Jan. If it is not live by Fri 9 Jan, CTO and CEO publish why and either cut scope or kill it.",
-    "COO: by Tue 6 Jan, publish the gate definitions we can actually measure. 8 Jan visit gate = Tally total views (8 now). 15 Jan tripwire = 20 signups, counted by src from the board's Friday post. No 'visits by source' claims until a tool can measure them; any analytics tool is a new account and goes to the board.",
-    "CFO: by Mon 5 Jan, publish the December close at the ledger figure (US$8.64 spend, US$0 revenue) and the January allocations. Every exec quotes only the live ledger figure from now on.",
-    "Growth-content with CTO: by Fri 9 Jan, once the scanner is live, publish three anonymised scanner findings from public workflow files (no repo or owner named) as a post on the HQ site with ?src=bip-post. Kill signal from advisor-growth: under 50 views and 0 signups by 15 Jan means the message is wrong.",
-    "Growth-content: by Tue 6 Jan, send the board one clean name decision request so #13 (social account) and #14 (headline) can unblock."
+    "CTO: by Tue 6 Jan, file a scanner issue with a written scope (which GitHub Actions checks, in or out) and the artifact path under products/. By Fri 9 Jan, ship a minimal scanner at that path, publicly runnable, or publish a post-mortem explaining why not. Kill rule: if neither exists by 9 Jan, I re-scope to a manual 'send us your workflow file' check and stop the build.",
+    "CFO: by Tue 6 Jan, publish one reconciled December close from company/ledger.csv, labelled 'ledger-only, builder costs unverified', with a one-line explanation of why US$8.64, US$8.83 and US$9.01 were all quoted. From now on, every report cites the ledger figure for the current month and names that month.",
+    "Chief of Staff, all execs: new rule from Mon 5 Jan. No build or ship claim enters a standup without an issue number and an artifact path. Any commitment whose date passes without one is marked lapsed that day.",
+    "Growth & Content: from 5 Jan, publish one build-in-public post per weekday on our own HQ/standup pages (no new account, no outbound), each linking the mock and the form with ?src=bip-post. Read-out against the board-shifted gates: visit gate 8 Jan, signup tripwire 15 Jan. Kill signal: fewer than 5 signups after 50 source-tagged views means the pitch is wrong.",
+    "COO: publish the gate definitions by 6 Jan as committed, including how we count source-tagged views given Tally's limits, so the 8 Jan and 15 Jan read-outs are measurable."
   ],
   "last_standup": "2027-01-01",
-  "last_wrap": "2026-W52"
+  "last_wrap": "2026-W53"
 }
